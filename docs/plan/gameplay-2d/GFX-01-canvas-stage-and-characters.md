@@ -28,12 +28,12 @@ Build the 60fps HTML5 Canvas 2D warm village courtyard stage, cached offscreen s
 5. `StageController.ts` & `CanvasStage.tsx`: Reads `useGameStore.getState()` without triggering React re-renders; keeps zero `socket.io-client` imports.
 
 ## Tasks
-- [ ] Define logical stage coordinates, color palettes, and local animation structs in `client/src/game/constants.ts` & `types.ts`.
-- [ ] Implement offscreen cached `courtyardBackground.ts` (warm village courtyard, soil layers, pebbles, grass tufts, wooden stool).
-- [ ] Implement `characterRig.ts` supporting all 8 cartoon avatars, idle bobbing, ready crouch, locked-out crossed-arms pose, and Victim blindfold pose.
-- [ ] Implement `layoutMath.ts` + `client/tests/layoutMath.test.ts` verifying lineup spacing and hitboxes across 2–7 Attackers.
-- [ ] Implement `StageController.ts` (60fps `requestAnimationFrame` loop + `useGameStore.subscribe`) and `CanvasStage.tsx`.
-- [ ] Run `npm run check` and verify zero layering violations (`no-socket-in-renderer-or-ui`).
+- [x] Define logical stage coordinates, color palettes, and local animation structs in `client/src/game/constants.ts` & `types.ts`.
+- [x] Implement offscreen cached `courtyardBackground.ts` (warm village courtyard, soil layers, pebbles, grass tufts, wooden stool).
+- [x] Implement `characterRig.ts` supporting all 8 cartoon avatars, idle bobbing, ready crouch, locked-out crossed-arms pose, and Victim blindfold pose.
+- [x] Implement `layoutMath.ts` + `client/tests/layoutMath.test.ts` verifying lineup spacing and hitboxes across 2–7 Attackers.
+- [x] Implement `StageController.ts` (60fps `requestAnimationFrame` loop + `useGameStore.subscribe`) and `CanvasStage.tsx`.
+- [x] Run `npm run check` and verify zero layering violations (`no-socket-in-renderer-or-ui`).
 
 ## Acceptance Checks
 - **Automated:** `npm run check` passes; `layoutMath.test.ts` passes.
