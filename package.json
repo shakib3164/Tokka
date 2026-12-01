@@ -1,0 +1,29 @@
+{
+  "name": "tokka",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "shared",
+    "client",
+    "server"
+  ],
+  "scripts": {
+    "dev": "npm run build -w @tokka/shared && concurrently -n CLIENT,SERVER -c cyan,yellow \"npm run dev -w @tokka/client\" \"npm run dev -w @tokka/server\"",
+    "build": "npm run build -w @tokka/shared && npm run build -w @tokka/client && npm run build -w @tokka/server",
+    "typecheck": "tsc -b shared && tsc --noEmit -p client/tsconfig.json && tsc --noEmit -p server/tsconfig.json",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "check:docs": "node scripts/check-docs.mjs",
+    "check": "npm run typecheck && npm run lint && npm run test && npm run check:docs"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.1",
+    "concurrently": "^9.2.1",
+    "eslint": "^9.39.1",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "globals": "^16.0.0",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.48.0",
+    "vitest": "^3.2.4"
+  }
+}

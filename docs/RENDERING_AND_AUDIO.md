@@ -2,7 +2,7 @@
 
 ## 1. HTML5 Canvas 2D Stage Architecture
 
-- **Logical Coordinate Space:** Fixed `1280 × 720` (`16:9` landscape).
+- **Logical Coordinate Space:** Fixed `1920 × 1080` (`16:9` 1080p landscape).
 - **Responsive Scaling:** `CanvasStage.tsx` wraps `<canvas>` inside a `ResizeObserver` container, computes uniform fit scale + DPR clamped to `Math.min(window.devicePixelRatio || 1, 2)`, and scales the 2D context cleanly so artwork stays razor-sharp on Retina and mobile screens without hurting FPS.
 - **Zero-React-Re-Render Loop:** `StageController` runs `requestAnimationFrame`, reads snapshots from `useGameStore.getState()`, and stores all animation timers, spring physics, particles, and screen shake in local mutable objects.
 
@@ -18,14 +18,14 @@ Rendered onto a cached **offscreen background canvas** on resize/init so static 
    - Base warm packed earth `#C98A55` transitioning to foreground rich soil `#B3723F`.
    - Hand-drawn subtle darker soil patches (`#9E5F30`), scattered smooth pebbles (`#876A58`), faint swept-dirt arc strokes, and small vibrant courtyard grass tufts (`#6A994E`) along the wall edges.
 4. **Props & Depth Anchors:**
-   - **Wooden Stool (*Pira*):** Foreground center-bottom (`x: 640, y: 545`) with warm wood grain (`#8C5230`), short sturdy legs, and soft elliptical ground shadow.
-   - **Attacker Lineup Spots:** Evenly spaced along a subtle curved soil arc behind the stool (`y: 350–375`, `x` distributed symmetrically for 2–7 Attackers).
+   - **Wooden Stool (*Pira*):** Foreground center-bottom (`x: 960, y: 818`) with warm wood grain (`#8C5230`), short sturdy legs, and soft elliptical ground shadow.
+   - **Attacker Lineup Spots:** Evenly spaced along a subtle curved soil arc behind the stool (`y: 525–562`, `x` distributed symmetrically for 2–7 Attackers).
 
 ---
 
 ## 3. Cartoon Characters & 8 Avatar Personas
 
-All 8 characters share a modular **cartoon vector rig** drawn in Canvas 2D with bold espresso ink outlines (`#2A1B14`, `3.5px` stroke), squash-and-stretch body capsules, floating/swinging hands, expressive eyes/brows, and distinct headgear/palettes:
+All 8 characters share a modular **cartoon vector rig** drawn in Canvas 2D with bold espresso ink outlines (`#2A1B14`, `5px` stroke), squash-and-stretch body capsules, floating/swinging hands, expressive eyes/brows, and distinct headgear/palettes:
 
 1. `chintu` — Saffron Kurta & Red Cap
 2. `meera` — Teal Scarf & Twin Pigtails

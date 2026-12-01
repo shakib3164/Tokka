@@ -7,7 +7,7 @@
 | Monorepo | npm workspaces + TypeScript (`strict: true`, `"type": "module"`) | Shared contracts across `shared/`, `client/`, `server/` |
 | Frontend UI | React 19 + Vite + Tailwind CSS v4 (`@tailwindcss/vite`) + Lucide React | Lobby, buzzer CTA, emote bar, reveal, podium |
 | Client State | Zustand (`useGameStore`) | Authoritative snapshot store readable without React re-renders |
-| 2D Stage | HTML5 Canvas 2D (`1280×720` logical space) | 60fps courtyard soil stage, cartoon rigs, slap & flinch animations |
+| 2D Stage | HTML5 Canvas 2D (`1920×1080` logical space) | 60fps courtyard soil stage, cartoon rigs, slap & flinch animations |
 | Audio | Howler.js (`howler`, `@types/howler`) | `.mp3`/`.wav` SFX playback, mute/volume persistence, unlock |
 | Backend | Node.js + Express + Socket.IO + in-memory `Map<RoomCode, RoomState>` | Authoritative buzzer race, timers, victim state redaction |
 | Validation | Zod | Runtime validation on every Socket.IO client event |
