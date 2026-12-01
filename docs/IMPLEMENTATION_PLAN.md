@@ -40,7 +40,7 @@ Only the current Lock Holder may modify `shared/` contract files. Once `FND-02` 
 ### Wave 3 — Core Engine & Base 2D Stage
 | ID | Chunk | Depends | Blocking `PD-*` | Status | Owner | Spec |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `ENG-01` | Pure Game State Machine & Unit Tests | `FND-02` | `PD-05`, `PD-06`, `PD-07`, `PD-08`, `PD-10` | `[ ]` | — | [ENG-01](file:///d:/docoumant/Sublime%20code/Tokka/docs/plan/engine/ENG-01-game-state-machine.md) |
+| `ENG-01` | Pure Game State Machine & Unit Tests | `FND-02` | `PD-05`, `PD-06`, `PD-07`, `PD-08`, `PD-10` | `[~]` | Antigravity (2026-12-02) | [ENG-01](file:///d:/docoumant/Sublime%20code/Tokka/docs/plan/engine/ENG-01-game-state-machine.md) |
 | `GFX-01` | 2D Courtyard Soil Stage & Cartoon Rigs | `FND-02`, `FND-03` | `PD-01`, `PD-03` | `[ ]` | — | [GFX-01](file:///d:/docoumant/Sublime%20code/Tokka/docs/plan/gameplay-2d/GFX-01-canvas-stage-and-characters.md) |
 
 ### Wave 4 — Real-Time Server, Bots, Slap Animations & Audio
