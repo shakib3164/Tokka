@@ -12,10 +12,10 @@ Only the current Lock Holder may modify `shared/` contract files. Once `FND-02` 
 
 | File | Status | Lock Holder | Locked Since | Notes |
 | :--- | :--- | :--- | :--- | :--- |
-| `shared/src/types.ts` | Unlocked | `FND-02` | — | Locks upon `FND-02` completion |
-| `shared/src/protocol.ts` | Unlocked | `FND-02` | — | Locks upon `FND-02` completion |
-| `shared/src/schemas.ts` | Unlocked | `FND-02` | — | Locks upon `FND-02` completion |
-| `shared/src/constants.ts` | Unlocked | `FND-02` | — | Locks upon `FND-02` completion |
+| `shared/src/types.ts` | Locked | `— (Locked)` | `2026-12-02` | Locked upon `FND-02` completion |
+| `shared/src/protocol.ts` | Locked | `— (Locked)` | `2026-12-02` | Locked upon `FND-02` completion |
+| `shared/src/schemas.ts` | Locked | `— (Locked)` | `2026-12-02` | Locked upon `FND-02` completion |
+| `shared/src/constants.ts` | Locked | `— (Locked)` | `2026-12-02` | Locked upon `FND-02` completion |
 
 ---
 
@@ -34,7 +34,7 @@ Only the current Lock Holder may modify `shared/` contract files. Once `FND-02` 
 ### Wave 2 — Shared Contracts & UI Shell
 | ID | Chunk | Depends | Blocking `PD-*` | Status | Owner | Spec |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `FND-02` | Shared Protocol, Types & Zod Schemas | `FND-01` | `PD-02`, `PD-04`, `PD-05`, `PD-06`, `PD-07`, `PD-08` | `[~]` | Antigravity (2026-12-02) | [FND-02](file:///d:/docoumant/Sublime%20code/Tokka/docs/plan/foundation/FND-02-shared-protocol-and-types.md) |
+| `FND-02` | Shared Protocol, Types & Zod Schemas | `FND-01` | `PD-02`, `PD-04`, `PD-05`, `PD-06`, `PD-07`, `PD-08` | `[x]` | Antigravity (2026-12-02) | [FND-02](file:///d:/docoumant/Sublime%20code/Tokka/docs/plan/foundation/FND-02-shared-protocol-and-types.md) |
 | `FND-03` | Tailwind v4 Design Tokens & App Shell | `FND-01` | `PD-01`, `PD-03`, `PD-11` | `[ ]` | — | [FND-03](file:///d:/docoumant/Sublime%20code/Tokka/docs/plan/foundation/FND-03-design-tokens-and-shell.md) |
 
 ### Wave 3 — Core Engine & Base 2D Stage
@@ -75,6 +75,7 @@ Only the current Lock Holder may modify `shared/` contract files. Once `FND-02` 
 | :--- | :--- | :--- | :--- | :--- |
 | `2026-12-02` | `DOC-00` | Stage-0 Architect | Created `AGENTS.md` and complete `docs/` tree (governance, architecture, rules, network protocol, rendering/audio, design system, performance, 7 screen specs, 14 chunk plans, learn/reference guides) for **Tokka**. | Verified file inventory (35 new files) and `AGENTS.md` length `< 12,000` chars. |
 | `2026-12-02` | `FND-01` | Antigravity | Scaffolded minimal ESM npm workspaces (`shared/`, `client/`, `server/`), installed approved deps, added custom ESLint layering plugin, `check-docs.mjs`, Vitest, git hook, and CI workflow. | `npm run check` (all 4 gates pass), `npm run build`, and `npm run dev` health/client smoke check. |
+| `2026-12-02` | `FND-02` | Antigravity | Defined `@tokka/shared` constants, domain/projected Victim-safe types, Socket.IO `ClientToServerEvents`/`ServerToClientEvents`, Zod validators, and Vitest schema tests; locked `shared/` contracts. | `npm run check` (`typecheck`, `lint`, 4/4 `vitest`, `check:docs`) and `npm run build` pass. |
 
 ---
 
@@ -82,4 +83,4 @@ Only the current Lock Holder may modify `shared/` contract files. Once `FND-02` 
 
 | Date | Chunk | Requested Change | Approved By | Rationale & Doc Updated |
 | :--- | :--- | :--- | :--- | :--- |
-| — | — | — | — | No deviations recorded yet. |
+| `2026-12-02` | `FND-02` | Add `'**/.vite/**'` to `eslint.config.mjs` `ignores` (outside `FND-02` `Files owned`). | User (`2026-12-02`) | `npm run dev` creates `client/.vite/deps/*.js` which caused `eslint .` to fail. Updated `eslint.config.mjs`. |

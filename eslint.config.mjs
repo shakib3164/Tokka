@@ -5,7 +5,7 @@ import tseslint from 'typescript-eslint';
 import tokkaPlugin from './scripts/eslint-game-plugin.mjs';
 
 export default tseslint.config(
-  { ignores: ['**/dist/**', '**/node_modules/**', 'coverage/**'] },
+  { ignores: ['**/dist/**', '**/node_modules/**', 'coverage/**', '**/.vite/**'] },
   js.configs.recommended,
   ...tseslint.configs.recommended,
   {
