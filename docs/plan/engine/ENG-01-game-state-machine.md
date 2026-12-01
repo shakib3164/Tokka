@@ -35,12 +35,12 @@ Implement the pure, deterministic server-side game state machine, scoring/match 
    - Strictly sets `slapperId = null`, `slapTriggerReason = null`, `slapperReactionMs = null`, and `lockedOutAttackerIds = []` whenever `viewerPlayerId === state.round?.victimId` and `phase` is before `REVEAL_AND_SWAP`.
 
 ## Tasks
-- [ ] Create `server/src/engine/types.ts` and `roomFactory.ts` (room code generator, player creation, initial stats).
-- [ ] Implement `server/src/engine/gameReducer.ts` covering all lobby, round, buzzer, guess, reveal, and disconnect transitions.
-- [ ] Implement `server/src/engine/matchSummary.ts` for podium ranking and awards.
-- [ ] Implement `server/src/engine/projection.ts` (`projectStateForPlayer`) with strict Victim redaction.
-- [ ] Write thorough Vitest suites (`gameReducer.test.ts`, `projection.test.ts`, `disconnectAndSwap.test.ts`) proving buzzer tie-breaking, false-start lockout, all-false-start fallback, role swap, host migration, and 100% Victim redaction across all pre-reveal phases.
-- [ ] Run `npm run check` and confirm all tests pass.
+- [x] Create `server/src/engine/types.ts` and `roomFactory.ts` (room code generator, player creation, initial stats).
+- [x] Implement `server/src/engine/gameReducer.ts` covering all lobby, round, buzzer, guess, reveal, and disconnect transitions.
+- [x] Implement `server/src/engine/matchSummary.ts` for podium ranking and awards.
+- [x] Implement `server/src/engine/projection.ts` (`projectStateForPlayer`) with strict Victim redaction.
+- [x] Write thorough Vitest suites (`gameReducer.test.ts`, `projection.test.ts`, `disconnectAndSwap.test.ts`) proving buzzer tie-breaking, false-start lockout, all-false-start fallback, role swap, host migration, and 100% Victim redaction across all pre-reveal phases.
+- [x] Run `npm run check` and confirm all tests pass.
 
 ## Acceptance Checks
 - **Automated:** `npm run check` passes; all Vitest engine & redaction tests pass with zero skips.

@@ -40,7 +40,7 @@ Only the current Lock Holder may modify `shared/` contract files. Once `FND-02` 
 ### Wave 3 — Core Engine & Base 2D Stage
 | ID | Chunk | Depends | Blocking `PD-*` | Status | Owner | Spec |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `ENG-01` | Pure Game State Machine & Unit Tests | `FND-02` | `PD-05`, `PD-06`, `PD-07`, `PD-08`, `PD-10` | `[~]` | Antigravity (2026-12-02) | [ENG-01](file:///d:/docoumant/Sublime%20code/Tokka/docs/plan/engine/ENG-01-game-state-machine.md) |
+| `ENG-01` | Pure Game State Machine & Unit Tests | `FND-02` | `PD-05`, `PD-06`, `PD-07`, `PD-08`, `PD-10` | `[x]` | Antigravity (2026-12-02) | [ENG-01](file:///d:/docoumant/Sublime%20code/Tokka/docs/plan/engine/ENG-01-game-state-machine.md) |
 | `GFX-01` | 2D Courtyard Soil Stage & Cartoon Rigs | `FND-02`, `FND-03` | `PD-01`, `PD-03` | `[ ]` | — | [GFX-01](file:///d:/docoumant/Sublime%20code/Tokka/docs/plan/gameplay-2d/GFX-01-canvas-stage-and-characters.md) |
 
 ### Wave 4 — Real-Time Server, Bots, Slap Animations & Audio
@@ -77,6 +77,7 @@ Only the current Lock Holder may modify `shared/` contract files. Once `FND-02` 
 | `2026-12-02` | `FND-01` | Antigravity | Scaffolded minimal ESM npm workspaces (`shared/`, `client/`, `server/`), installed approved deps, added custom ESLint layering plugin, `check-docs.mjs`, Vitest, git hook, and CI workflow. | `npm run check` (all 4 gates pass), `npm run build`, and `npm run dev` health/client smoke check. |
 | `2026-12-02` | `FND-02` | Antigravity | Defined `@tokka/shared` constants, domain/projected Victim-safe types, Socket.IO `ClientToServerEvents`/`ServerToClientEvents`, Zod validators, and Vitest schema tests; locked `shared/` contracts. | `npm run check` (`typecheck`, `lint`, 4/4 `vitest`, `check:docs`) and `npm run build` pass. |
 | `2026-12-02` | `FND-03` | Antigravity | Configured Tailwind v4 `@theme` courtyard soil tokens, Zustand `useGameStore`, `AudioService` contract/stub, 7 cartoon UI primitives, thin page shells, and `App.tsx` router. | `npm run check` (`typecheck`, `lint`, 4/4 `vitest`, `check:docs`) and `npm run build` pass. |
+| `2026-12-02` | `ENG-01` | Antigravity | Implemented pure deterministic game reducer, room/round helpers, match podium/awards, and anti-cheat `projectStateForPlayer` Victim redaction with 8 Vitest tests. | `npm run check` (`typecheck`, `lint`, 12/12 `vitest`, `check:docs`) and `npm run build` pass. |
 
 ---
 
