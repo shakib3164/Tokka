@@ -31,13 +31,13 @@ Wire the authoritative Express + Socket.IO server around `ENG-01`'s pure state m
 5. `server/src/index.ts`: Express app (`CORS`, `/health` JSON endpoint, optional static client serving in `NODE_ENV=production`) + Socket.IO server listening on `PORT || 3001`.
 
 ## Tasks
-- [ ] Implement `roomStore.ts` and `timerManager.ts` with clean timer cancellation and stale-room eviction.
-- [ ] Implement `broadcaster.ts` enforcing per-socket `projectStateForPlayer` and Victim-safe event targeting.
-- [ ] Implement `socketHandlers.ts` (Zod validation + ack callbacks + `sessionToken` reconnect) and `socketServer.ts`.
-- [ ] Update `server/src/index.ts` to boot Express + Socket.IO cleanly (exporting factory for tests).
-- [ ] Write `redaction.integration.test.ts` spinning up an ephemeral Socket.IO server with 3 real `socket.io-client` sockets (1 Victim + 2 Attackers), playing through false-start, buzz, and slap, and asserting Victim socket NEVER receives `slapperId` or false-starter IDs before `REVEAL_AND_SWAP`.
-- [ ] Write `reconnectAndRooms.test.ts` testing room creation/join, invalid Zod payload rejection, `10s` reconnect restoration, and host migration.
-- [ ] Run `npm run check` and confirm all unit and integration tests pass.
+- [x] Implement `roomStore.ts` and `timerManager.ts` with clean timer cancellation and stale-room eviction.
+- [x] Implement `broadcaster.ts` enforcing per-socket `projectStateForPlayer` and Victim-safe event targeting.
+- [x] Implement `socketHandlers.ts` (Zod validation + ack callbacks + `sessionToken` reconnect) and `socketServer.ts`.
+- [x] Update `server/src/index.ts` to boot Express + Socket.IO cleanly (exporting factory for tests).
+- [x] Write `redaction.integration.test.ts` spinning up an ephemeral Socket.IO server with 3 real `socket.io-client` sockets (1 Victim + 2 Attackers), playing through false-start, buzz, and slap, and asserting Victim socket NEVER receives `slapperId` or false-starter IDs before `REVEAL_AND_SWAP`.
+- [x] Write `reconnectAndRooms.test.ts` testing room creation/join, invalid Zod payload rejection, `10s` reconnect restoration, and host migration.
+- [x] Run `npm run check` and confirm all unit and integration tests pass.
 
 ## Acceptance Checks
 - **Automated:** `npm run check` passes; all Socket.IO integration tests pass.
