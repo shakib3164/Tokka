@@ -49,14 +49,14 @@ Initialize the TypeScript (`strict: true`, ESM `"type": "module"`) npm workspace
 5. Install only the approved baseline packages listed in `docs/ARCHITECTURE.md` Section 7.
 
 ## Tasks
-- [ ] Create root `package.json`, `tsconfig.base.json`, `.gitignore`, and workspace manifests (`shared/`, `client/`, `server/`) with `"type": "module"` and `strict: true`.
-- [ ] Install approved npm dependencies via `npm install` and verify clean `package-lock.json`.
-- [ ] Configure `client/vite.config.ts` (React + `@tailwindcss/vite`), `client/index.html`, and minimal `main.tsx` + `server/src/index.ts` health check.
-- [ ] Configure `vitest.config.ts` and verify workspace smoke tests run.
-- [ ] Write `scripts/eslint-game-plugin.mjs` and `eslint.config.mjs` enforcing all 5 layering rules + `max-lines: 300`.
-- [ ] Write `scripts/check-docs.mjs` verifying `AGENTS.md` size, chunk checkbox sync, learn notes, protocol doc coverage, and dependency log sync.
-- [ ] Add `.githooks/pre-push` and `.github/workflows/check.yml` running `npm run check`.
-- [ ] Run `npm run dev` briefly to verify Vite + Express start concurrently, and run `npm run check` to confirm all 4 gates pass.
+- [x] Create root `package.json`, `tsconfig.base.json`, `.gitignore`, and workspace manifests (`shared/`, `client/`, `server/`) with `"type": "module"` and `strict: true`.
+- [x] Install approved npm dependencies via `npm install` and verify clean `package-lock.json`.
+- [x] Configure `client/vite.config.ts` (React + `@tailwindcss/vite`), `client/index.html`, and minimal `main.tsx` + `server/src/index.ts` health check.
+- [x] Configure `vitest.config.ts` and verify workspace smoke tests run.
+- [x] Write `scripts/eslint-game-plugin.mjs` and `eslint.config.mjs` enforcing all 5 layering rules + `max-lines: 300`.
+- [x] Write `scripts/check-docs.mjs` verifying `AGENTS.md` size, chunk checkbox sync, learn notes, protocol doc coverage, and dependency log sync.
+- [x] Add `.githooks/pre-push` and `.github/workflows/check.yml` running `npm run check`.
+- [x] Run `npm run dev` briefly to verify Vite + Express start concurrently, and run `npm run check` to confirm all 4 gates pass.
 
 ## Acceptance Checks
 - **Automated:** `npm run check` passes (`typecheck`, `lint`, `test`, `check:docs` all exit 0); `npm run build` succeeds.

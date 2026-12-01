@@ -29,7 +29,7 @@ Only the current Lock Holder may modify `shared/` contract files. Once `FND-02` 
 ### Wave 1 — Monorepo & Guardrails
 | ID | Chunk | Depends | Blocking `PD-*` | Status | Owner | Spec |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `FND-01` | Monorepo Scaffold, Tooling & Checks | `DOC-00` | `PD-03`, `PD-12` | `[~]` | Antigravity (2026-12-02) | [FND-01](file:///d:/docoumant/Sublime%20code/Tokka/docs/plan/foundation/FND-01-scaffold-and-tooling.md) |
+| `FND-01` | Monorepo Scaffold, Tooling & Checks | `DOC-00` | `PD-03`, `PD-12` | `[x]` | Antigravity (2026-12-02) | [FND-01](file:///d:/docoumant/Sublime%20code/Tokka/docs/plan/foundation/FND-01-scaffold-and-tooling.md) |
 
 ### Wave 2 — Shared Contracts & UI Shell
 | ID | Chunk | Depends | Blocking `PD-*` | Status | Owner | Spec |
@@ -74,6 +74,7 @@ Only the current Lock Holder may modify `shared/` contract files. Once `FND-02` 
 | Date | Chunk | Agent / Builder | Summary of Work | Checks Run |
 | :--- | :--- | :--- | :--- | :--- |
 | `2026-12-02` | `DOC-00` | Stage-0 Architect | Created `AGENTS.md` and complete `docs/` tree (governance, architecture, rules, network protocol, rendering/audio, design system, performance, 7 screen specs, 14 chunk plans, learn/reference guides) for **Tokka**. | Verified file inventory (35 new files) and `AGENTS.md` length `< 12,000` chars. |
+| `2026-12-02` | `FND-01` | Antigravity | Scaffolded minimal ESM npm workspaces (`shared/`, `client/`, `server/`), installed approved deps, added custom ESLint layering plugin, `check-docs.mjs`, Vitest, git hook, and CI workflow. | `npm run check` (all 4 gates pass), `npm run build`, and `npm run dev` health/client smoke check. |
 
 ---
 
