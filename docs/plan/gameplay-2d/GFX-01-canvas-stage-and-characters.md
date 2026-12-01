@@ -21,10 +21,10 @@ Build the 60fps HTML5 Canvas 2D warm village courtyard stage, cached offscreen s
 - `client/tests/layoutMath.test.ts`
 
 ## Specification
-1. Logical `1280 × 720` canvas coordinate system scaled via `ResizeObserver` with `dpr <= 2`.
+1. Logical `1920 × 1080` canvas coordinate system scaled via `ResizeObserver` with `dpr <= 2`.
 2. `courtyardBackground.ts`: Builds and caches an offscreen `HTMLCanvasElement` drawing the golden-hour sky, terracotta village courtyard wall + neem/mango tree silhouettes, layered warm ochre/terracotta soil (`#C98A55` -> `#B3723F`), smooth pebbles, swept-dirt arcs, grass tufts, and foreground wooden stool (*pira*) with soft shadow.
-3. `characterRig.ts`: Modular Canvas 2D cartoon renderer with bold `#2A1B14` ink outlines (`3.5px`), squash-and-stretch breathing idle, expressive eyes/brows, distinct palettes + headgear/accessories for all 8 avatars (`chintu`..`zoya`), nameplates, and blindfold accessory for the sitting Victim.
-4. `layoutMath.ts`: Pure coordinate helpers computing symmetric curved lineup positions behind the stool for 2–7 Attackers and pointer hit-testing in logical `1280 × 720` coordinates.
+3. `characterRig.ts`: Modular Canvas 2D cartoon renderer with bold `#2A1B14` ink outlines (`5px`), squash-and-stretch breathing idle, expressive eyes/brows, distinct palettes + headgear/accessories for all 8 avatars (`chintu`..`zoya`), nameplates, and blindfold accessory for the sitting Victim.
+4. `layoutMath.ts`: Pure coordinate helpers computing symmetric curved lineup positions behind the stool for 2–7 Attackers and pointer hit-testing in logical `1920 × 1080` coordinates.
 5. `StageController.ts` & `CanvasStage.tsx`: Reads `useGameStore.getState()` without triggering React re-renders; keeps zero `socket.io-client` imports.
 
 ## Tasks
