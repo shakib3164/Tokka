@@ -35,7 +35,7 @@ Only the current Lock Holder may modify `shared/` contract files. Once `FND-02` 
 | ID | Chunk | Depends | Blocking `PD-*` | Status | Owner | Spec |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | `FND-02` | Shared Protocol, Types & Zod Schemas | `FND-01` | `PD-02`, `PD-04`, `PD-05`, `PD-06`, `PD-07`, `PD-08` | `[x]` | Antigravity (2026-12-02) | [FND-02](file:///d:/docoumant/Sublime%20code/Tokka/docs/plan/foundation/FND-02-shared-protocol-and-types.md) |
-| `FND-03` | Tailwind v4 Design Tokens & App Shell | `FND-01` | `PD-01`, `PD-03`, `PD-11` | `[ ]` | — | [FND-03](file:///d:/docoumant/Sublime%20code/Tokka/docs/plan/foundation/FND-03-design-tokens-and-shell.md) |
+| `FND-03` | Tailwind v4 Design Tokens & App Shell | `FND-01` | `PD-01`, `PD-03`, `PD-11` | `[~]` | Antigravity (2026-12-02) | [FND-03](file:///d:/docoumant/Sublime%20code/Tokka/docs/plan/foundation/FND-03-design-tokens-and-shell.md) |
 
 ### Wave 3 — Core Engine & Base 2D Stage
 | ID | Chunk | Depends | Blocking `PD-*` | Status | Owner | Spec |
