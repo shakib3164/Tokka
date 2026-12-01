@@ -46,7 +46,7 @@ Only the current Lock Holder may modify `shared/` contract files. Once `FND-02` 
 ### Wave 4 — Real-Time Server, Bots, Slap Animations & Audio
 | ID | Chunk | Depends | Blocking `PD-*` | Status | Owner | Spec |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `ENG-02` | Socket.IO Server, Reconnect & Redaction | `ENG-01` | `PD-04`, `PD-10` | `[ ]` | — | [ENG-02](file:///d:/docoumant/Sublime%20code/Tokka/docs/plan/engine/ENG-02-socket-server-and-redaction.md) |
+| `ENG-02` | Socket.IO Server, Reconnect & Redaction | `ENG-01` | `PD-04`, `PD-10` | `[~]` | Antigravity (2026-12-02) | [ENG-02](file:///d:/docoumant/Sublime%20code/Tokka/docs/plan/engine/ENG-02-socket-server-and-redaction.md) |
 | `ENG-03` | Server-Side AI Bot Controller | `ENG-01`, `ENG-02` | `PD-02` | `[ ]` | — | [ENG-03](file:///d:/docoumant/Sublime%20code/Tokka/docs/plan/engine/ENG-03-ai-bots.md) |
 | `GFX-02` | Open-Hand Slap, Victim Flinch & POVs | `GFX-01` | `PD-01`, `PD-08` | `[ ]` | — | [GFX-02](file:///d:/docoumant/Sublime%20code/Tokka/docs/plan/gameplay-2d/GFX-02-slap-and-pov-animations.md) |
 | `AUD-01` | Howler.js SFX Engine & Audio Clips | `FND-03` | `PD-09` | `[x]` | Antigravity (2026-12-02) | [AUD-01](file:///d:/docoumant/Sublime%20code/Tokka/docs/plan/gameplay-2d/AUD-01-howler-sfx.md) |
