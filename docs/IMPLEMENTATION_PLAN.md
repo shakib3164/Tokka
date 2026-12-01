@@ -29,7 +29,7 @@ Only the current Lock Holder may modify `shared/` contract files. Once `FND-02` 
 ### Wave 1 — Monorepo & Guardrails
 | ID | Chunk | Depends | Blocking `PD-*` | Status | Owner | Spec |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `FND-01` | Monorepo Scaffold, Tooling & Checks | `DOC-00` | `PD-03`, `PD-12` | `[ ]` | — | [FND-01](file:///d:/docoumant/Sublime%20code/Tokka/docs/plan/foundation/FND-01-scaffold-and-tooling.md) |
+| `FND-01` | Monorepo Scaffold, Tooling & Checks | `DOC-00` | `PD-03`, `PD-12` | `[~]` | Antigravity (2026-12-02) | [FND-01](file:///d:/docoumant/Sublime%20code/Tokka/docs/plan/foundation/FND-01-scaffold-and-tooling.md) |
 
 ### Wave 2 — Shared Contracts & UI Shell
 | ID | Chunk | Depends | Blocking `PD-*` | Status | Owner | Spec |
