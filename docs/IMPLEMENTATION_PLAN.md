@@ -1,0 +1,84 @@
+# Implementation Plan — Tokka
+
+Live source of truth for chunk status, wave ordering, Contract Lock governance, Activity Log, and Deviation Log.
+
+**Status Legend:** `[ ]` Not Started | `[~]` In Progress (Claimed) | `[x]` Done & Verified
+
+---
+
+## Contract Lock
+
+Only the current Lock Holder may modify `shared/` contract files. Once `FND-02` is marked `[x]`, `shared/` contracts lock for all downstream chunks unless the human explicitly approves a contract change and logs a Deviation entry.
+
+| File | Status | Lock Holder | Locked Since | Notes |
+| :--- | :--- | :--- | :--- | :--- |
+| `shared/src/types.ts` | Unlocked | `FND-02` | — | Locks upon `FND-02` completion |
+| `shared/src/protocol.ts` | Unlocked | `FND-02` | — | Locks upon `FND-02` completion |
+| `shared/src/schemas.ts` | Unlocked | `FND-02` | — | Locks upon `FND-02` completion |
+| `shared/src/constants.ts` | Unlocked | `FND-02` | — | Locks upon `FND-02` completion |
+
+---
+
+## Wave & Chunk Roadmap
+
+### Wave 0 — Documentation & Architecture
+| ID | Chunk | Depends | Blocking `PD-*` | Status | Owner | Spec |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `DOC-00` | Stage-0 Documentation & Planning | — | — | `[x]` | Stage-0 Architect | [DOC-00](file:///d:/docoumant/Sublime%20code/Tokka/docs/plan/foundation/DOC-00-documentation.md) |
+
+### Wave 1 — Monorepo & Guardrails
+| ID | Chunk | Depends | Blocking `PD-*` | Status | Owner | Spec |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `FND-01` | Monorepo Scaffold, Tooling & Checks | `DOC-00` | `PD-03`, `PD-12` | `[ ]` | — | [FND-01](file:///d:/docoumant/Sublime%20code/Tokka/docs/plan/foundation/FND-01-scaffold-and-tooling.md) |
+
+### Wave 2 — Shared Contracts & UI Shell
+| ID | Chunk | Depends | Blocking `PD-*` | Status | Owner | Spec |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `FND-02` | Shared Protocol, Types & Zod Schemas | `FND-01` | `PD-02`, `PD-04`, `PD-05`, `PD-06`, `PD-07`, `PD-08` | `[ ]` | — | [FND-02](file:///d:/docoumant/Sublime%20code/Tokka/docs/plan/foundation/FND-02-shared-protocol-and-types.md) |
+| `FND-03` | Tailwind v4 Design Tokens & App Shell | `FND-01` | `PD-01`, `PD-03`, `PD-11` | `[ ]` | — | [FND-03](file:///d:/docoumant/Sublime%20code/Tokka/docs/plan/foundation/FND-03-design-tokens-and-shell.md) |
+
+### Wave 3 — Core Engine & Base 2D Stage
+| ID | Chunk | Depends | Blocking `PD-*` | Status | Owner | Spec |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `ENG-01` | Pure Game State Machine & Unit Tests | `FND-02` | `PD-05`, `PD-06`, `PD-07`, `PD-08`, `PD-10` | `[ ]` | — | [ENG-01](file:///d:/docoumant/Sublime%20code/Tokka/docs/plan/engine/ENG-01-game-state-machine.md) |
+| `GFX-01` | 2D Courtyard Soil Stage & Cartoon Rigs | `FND-02`, `FND-03` | `PD-01`, `PD-03` | `[ ]` | — | [GFX-01](file:///d:/docoumant/Sublime%20code/Tokka/docs/plan/gameplay-2d/GFX-01-canvas-stage-and-characters.md) |
+
+### Wave 4 — Real-Time Server, Bots, Slap Animations & Audio
+| ID | Chunk | Depends | Blocking `PD-*` | Status | Owner | Spec |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `ENG-02` | Socket.IO Server, Reconnect & Redaction | `ENG-01` | `PD-04`, `PD-10` | `[ ]` | — | [ENG-02](file:///d:/docoumant/Sublime%20code/Tokka/docs/plan/engine/ENG-02-socket-server-and-redaction.md) |
+| `ENG-03` | Server-Side AI Bot Controller | `ENG-01`, `ENG-02` | `PD-02` | `[ ]` | — | [ENG-03](file:///d:/docoumant/Sublime%20code/Tokka/docs/plan/engine/ENG-03-ai-bots.md) |
+| `GFX-02` | Open-Hand Slap, Victim Flinch & POVs | `GFX-01` | `PD-01`, `PD-08` | `[ ]` | — | [GFX-02](file:///d:/docoumant/Sublime%20code/Tokka/docs/plan/gameplay-2d/GFX-02-slap-and-pov-animations.md) |
+| `AUD-01` | Howler.js SFX Engine & Audio Clips | `FND-03` | `PD-09` | `[ ]` | — | [AUD-01](file:///d:/docoumant/Sublime%20code/Tokka/docs/plan/gameplay-2d/AUD-01-howler-sfx.md) |
+
+### Wave 5 — Lobby & Active Gameplay UI
+| ID | Chunk | Depends | Blocking `PD-*` | Status | Owner | Spec |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `UI-01` | Socket Service, Lobby & Waiting Room | `ENG-02`, `FND-03`, `AUD-01` | `PD-02`, `PD-04`, `PD-11` | `[ ]` | — | [UI-01](file:///d:/docoumant/Sublime%20code/Tokka/docs/plan/ui/UI-01-lobby-and-waiting-room.md) |
+| `UI-02` | In-Game HUD, Buzzer & Guess Controls | `GFX-02`, `AUD-01`, `UI-01` | `PD-05`, `PD-07`, `PD-08`, `PD-11` | `[ ]` | — | [UI-02](file:///d:/docoumant/Sublime%20code/Tokka/docs/plan/ui/UI-02-in-game-hud-and-buzzer.md) |
+
+### Wave 6 — Reveal, Scoreboard & Match End
+| ID | Chunk | Depends | Blocking `PD-*` | Status | Owner | Spec |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `UI-03` | Round Reveal, Role Swap & Match Summary | `UI-02` | `PD-06` | `[ ]` | — | [UI-03](file:///d:/docoumant/Sublime%20code/Tokka/docs/plan/ui/UI-03-reveal-and-match-summary.md) |
+
+### Wave 7 — QA, Performance & Production Release
+| ID | Chunk | Depends | Blocking `PD-*` | Status | Owner | Spec |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `REL-01` | Multi-Tab QA, Audit & Prod Deployment | `ENG-03`, `UI-03` | `PD-12` | `[ ]` | — | [REL-01](file:///d:/docoumant/Sublime%20code/Tokka/docs/plan/release/REL-01-polish-e2e-and-deploy.md) |
+
+---
+
+## Activity Log
+
+| Date | Chunk | Agent / Builder | Summary of Work | Checks Run |
+| :--- | :--- | :--- | :--- | :--- |
+| `2026-12-02` | `DOC-00` | Stage-0 Architect | Created `AGENTS.md` and complete `docs/` tree (governance, architecture, rules, network protocol, rendering/audio, design system, performance, 7 screen specs, 14 chunk plans, learn/reference guides) for **Tokka**. | Verified file inventory (35 new files) and `AGENTS.md` length `< 12,000` chars. |
+
+---
+
+## Deviation Log
+
+| Date | Chunk | Requested Change | Approved By | Rationale & Doc Updated |
+| :--- | :--- | :--- | :--- | :--- |
+| — | — | — | — | No deviations recorded yet. |
