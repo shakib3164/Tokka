@@ -41,7 +41,7 @@ Only the current Lock Holder may modify `shared/` contract files. Once `FND-02` 
 | ID | Chunk | Depends | Blocking `PD-*` | Status | Owner | Spec |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | `ENG-01` | Pure Game State Machine & Unit Tests | `FND-02` | `PD-05`, `PD-06`, `PD-07`, `PD-08`, `PD-10` | `[x]` | Antigravity (2026-12-02) | [ENG-01](file:///d:/docoumant/Sublime%20code/Tokka/docs/plan/engine/ENG-01-game-state-machine.md) |
-| `GFX-01` | 2D Courtyard Soil Stage & Cartoon Rigs | `FND-02`, `FND-03` | `PD-01`, `PD-03` | `[ ]` | — | [GFX-01](file:///d:/docoumant/Sublime%20code/Tokka/docs/plan/gameplay-2d/GFX-01-canvas-stage-and-characters.md) |
+| `GFX-01` | 2D Courtyard Soil Stage & Cartoon Rigs | `FND-02`, `FND-03` | `PD-01`, `PD-03` | `[x]` | Antigravity (2026-12-02) | [GFX-01](file:///d:/docoumant/Sublime%20code/Tokka/docs/plan/gameplay-2d/GFX-01-canvas-stage-and-characters.md) |
 
 ### Wave 4 — Real-Time Server, Bots, Slap Animations & Audio
 | ID | Chunk | Depends | Blocking `PD-*` | Status | Owner | Spec |
@@ -78,6 +78,8 @@ Only the current Lock Holder may modify `shared/` contract files. Once `FND-02` 
 | `2026-12-02` | `FND-02` | Antigravity | Defined `@tokka/shared` constants, domain/projected Victim-safe types, Socket.IO `ClientToServerEvents`/`ServerToClientEvents`, Zod validators, and Vitest schema tests; locked `shared/` contracts. | `npm run check` (`typecheck`, `lint`, 4/4 `vitest`, `check:docs`) and `npm run build` pass. |
 | `2026-12-02` | `FND-03` | Antigravity | Configured Tailwind v4 `@theme` courtyard soil tokens, Zustand `useGameStore`, `AudioService` contract/stub, 7 cartoon UI primitives, thin page shells, and `App.tsx` router. | `npm run check` (`typecheck`, `lint`, 4/4 `vitest`, `check:docs`) and `npm run build` pass. |
 | `2026-12-02` | `ENG-01` | Antigravity | Implemented pure deterministic game reducer, room/round helpers, match podium/awards, and anti-cheat `projectStateForPlayer` Victim redaction with 8 Vitest tests. | `npm run check` (`typecheck`, `lint`, 12/12 `vitest`, `check:docs`) and `npm run build` pass. |
+| `2026-12-02` | `GFX-01` | Antigravity | Built 1080p HTML5 Canvas 2D warm village courtyard soil stage, offscreen cached background + wooden stool, 8 modular cartoon character rigs, `layoutMath`, and `StageController`/`CanvasStage`. | `npm run check` (`typecheck`, `lint`, 16/16 `vitest`, `check:docs`) and `npm run build` pass. |
+| `2026-12-02` | `AUD-01` | Antigravity | Implemented Howler.js `audioEngine` with `localStorage` persistence & unlock, generated 8 default `.wav` clips in `client/public/sfx/`, and added mocked unit tests. | `npm run check` (`typecheck`, `lint`, 16/16 `vitest`, `check:docs`) and `npm run build` pass. |
 
 ---
 
