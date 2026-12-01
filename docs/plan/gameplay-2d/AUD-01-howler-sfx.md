@@ -34,11 +34,11 @@ Implement the **Howler.js** sound effects engine (`audioEngine.ts`) implementing
 3. Update `VolumeControl` wiring via `client/src/services/audio/index.ts` export (replacing stub usage).
 
 ## Tasks
-- [ ] Write `scripts/generate-sfx.mjs` and generate all 8 `.wav` files in `client/public/sfx/`.
-- [ ] Implement `client/src/services/audio/audioEngine.ts` using `howler` (`Howl`, `Howler`) and `localStorage` persistence.
-- [ ] Export active singleton via `client/src/services/audio/index.ts`.
-- [ ] Write `client/tests/audioEngine.test.ts` mocking `howler` to verify preloading, mute/volume persistence, `play(cue)` dispatch, and safe error handling when `localStorage` is unavailable.
-- [ ] Run `npm run check` and confirm all tests pass.
+- [x] Write `scripts/generate-sfx.mjs` and generate all 8 `.wav` files in `client/public/sfx/`.
+- [x] Implement `client/src/services/audio/audioEngine.ts` using `howler` (`Howl`, `Howler`) and `localStorage` persistence.
+- [x] Export active singleton via `client/src/services/audio/index.ts`.
+- [x] Write `client/tests/audioEngine.test.ts` mocking `howler` to verify preloading, mute/volume persistence, `play(cue)` dispatch, and safe error handling when `localStorage` is unavailable.
+- [x] Run `npm run check` and confirm all tests pass.
 
 ## Acceptance Checks
 - **Automated:** `npm run check` passes; all 8 `.wav` files exist in `client/public/sfx/` and `audioEngine.test.ts` passes.
