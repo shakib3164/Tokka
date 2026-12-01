@@ -35,7 +35,7 @@ Only the current Lock Holder may modify `shared/` contract files. Once `FND-02` 
 | ID | Chunk | Depends | Blocking `PD-*` | Status | Owner | Spec |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | `FND-02` | Shared Protocol, Types & Zod Schemas | `FND-01` | `PD-02`, `PD-04`, `PD-05`, `PD-06`, `PD-07`, `PD-08` | `[x]` | Antigravity (2026-12-02) | [FND-02](file:///d:/docoumant/Sublime%20code/Tokka/docs/plan/foundation/FND-02-shared-protocol-and-types.md) |
-| `FND-03` | Tailwind v4 Design Tokens & App Shell | `FND-01` | `PD-01`, `PD-03`, `PD-11` | `[ ]` | — | [FND-03](file:///d:/docoumant/Sublime%20code/Tokka/docs/plan/foundation/FND-03-design-tokens-and-shell.md) |
+| `FND-03` | Tailwind v4 Design Tokens & App Shell | `FND-01` | `PD-01`, `PD-03`, `PD-11` | `[x]` | Antigravity (2026-12-02) | [FND-03](file:///d:/docoumant/Sublime%20code/Tokka/docs/plan/foundation/FND-03-design-tokens-and-shell.md) |
 
 ### Wave 3 — Core Engine & Base 2D Stage
 | ID | Chunk | Depends | Blocking `PD-*` | Status | Owner | Spec |
@@ -76,6 +76,7 @@ Only the current Lock Holder may modify `shared/` contract files. Once `FND-02` 
 | `2026-12-02` | `DOC-00` | Stage-0 Architect | Created `AGENTS.md` and complete `docs/` tree (governance, architecture, rules, network protocol, rendering/audio, design system, performance, 7 screen specs, 14 chunk plans, learn/reference guides) for **Tokka**. | Verified file inventory (35 new files) and `AGENTS.md` length `< 12,000` chars. |
 | `2026-12-02` | `FND-01` | Antigravity | Scaffolded minimal ESM npm workspaces (`shared/`, `client/`, `server/`), installed approved deps, added custom ESLint layering plugin, `check-docs.mjs`, Vitest, git hook, and CI workflow. | `npm run check` (all 4 gates pass), `npm run build`, and `npm run dev` health/client smoke check. |
 | `2026-12-02` | `FND-02` | Antigravity | Defined `@tokka/shared` constants, domain/projected Victim-safe types, Socket.IO `ClientToServerEvents`/`ServerToClientEvents`, Zod validators, and Vitest schema tests; locked `shared/` contracts. | `npm run check` (`typecheck`, `lint`, 4/4 `vitest`, `check:docs`) and `npm run build` pass. |
+| `2026-12-02` | `FND-03` | Antigravity | Configured Tailwind v4 `@theme` courtyard soil tokens, Zustand `useGameStore`, `AudioService` contract/stub, 7 cartoon UI primitives, thin page shells, and `App.tsx` router. | `npm run check` (`typecheck`, `lint`, 4/4 `vitest`, `check:docs`) and `npm run build` pass. |
 
 ---
 
@@ -84,3 +85,4 @@ Only the current Lock Holder may modify `shared/` contract files. Once `FND-02` 
 | Date | Chunk | Requested Change | Approved By | Rationale & Doc Updated |
 | :--- | :--- | :--- | :--- | :--- |
 | `2026-12-02` | `FND-02` | Add `'**/.vite/**'` to `eslint.config.mjs` `ignores` (outside `FND-02` `Files owned`). | User (`2026-12-02`) | `npm run dev` creates `client/.vite/deps/*.js` which caused `eslint .` to fail. Updated `eslint.config.mjs`. |
+| `2026-12-02` | `FND-03` | Update `client/src/main.tsx` (owned by `FND-01`) to import `./index.css` and mount `<App />`. | User (`2026-12-02`) | Required so the `FND-03` shell and Tailwind v4 courtyard theme render instead of the `FND-01` `SmokeApp`. |

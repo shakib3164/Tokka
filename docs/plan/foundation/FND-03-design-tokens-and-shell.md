@@ -35,11 +35,11 @@ Configure Tailwind CSS v4 `@theme` warm village courtyard soil & cartoon arcade 
 4. `App.tsx`: Switches cleanly between `LobbyPage` (`roomState === null || phase === 'LOBBY'`), `GameStagePage` (active match phases), and `MatchSummaryPage` (`phase === 'MATCH_END'`), plus renders `ToastContainer`.
 
 ## Tasks
-- [ ] Update `client/index.html` and write `client/src/index.css` with Tailwind v4 `@theme` courtyard soil/cartoon tokens.
-- [ ] Create `client/src/stores/gameStore.ts` and `client/src/services/audio/audioTypes.ts` + `audioStub.ts`.
-- [ ] Build shared UI primitives (`Button`, `Card`, `Badge`, `Modal`, `ToastContainer`, `VolumeControl`, `AvatarPreview`).
-- [ ] Create thin placeholder `LobbyPage.tsx`, `GameStagePage.tsx`, `MatchSummaryPage.tsx`, and wire `App.tsx`.
-- [ ] Verify `npm run check` passes cleanly.
+- [x] Update `client/index.html` and write `client/src/index.css` with Tailwind v4 `@theme` courtyard soil/cartoon tokens.
+- [x] Create `client/src/stores/gameStore.ts` and `client/src/services/audio/audioTypes.ts` + `audioStub.ts`.
+- [x] Build shared UI primitives (`Button`, `Card`, `Badge`, `Modal`, `ToastContainer`, `VolumeControl`, `AvatarPreview`).
+- [x] Create thin placeholder `LobbyPage.tsx`, `GameStagePage.tsx`, `MatchSummaryPage.tsx`, and wire `App.tsx`.
+- [x] Verify `npm run check` passes cleanly.
 
 ## Acceptance Checks
 - **Automated:** `npm run check` passes with zero ESLint or TypeScript errors.
