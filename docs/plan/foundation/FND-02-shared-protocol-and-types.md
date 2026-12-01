@@ -33,12 +33,12 @@ Define the single source of truth in `@tokka/shared` (`shared/src/`) for all gam
 5. Update **Contract Lock** table in `docs/IMPLEMENTATION_PLAN.md` to `Locked` when `FND-02` finishes.
 
 ## Tasks
-- [ ] Implement `shared/src/constants.ts` with game timings, room constants, 8 avatars, and 4 bluff emotes.
-- [ ] Implement `shared/src/types.ts` with strict domain, projected state, and match summary types.
-- [ ] Implement `shared/src/protocol.ts` with complete `ClientToServerEvents` and `ServerToClientEvents` interfaces matching `docs/NETWORK_PROTOCOL.md`.
-- [ ] Implement `shared/src/schemas.ts` with Zod validators for all client payloads and export everything from `shared/src/index.ts`.
-- [ ] Write `shared/tests/schemas.test.ts` testing valid and malformed payloads (oversized names, bad room codes, unknown avatar/emote IDs).
-- [ ] Build `@tokka/shared`, verify `npm run check` passes (including `check:docs` verifying every event in `protocol.ts` is documented in `NETWORK_PROTOCOL.md`), and mark Contract Lock `Locked` in `docs/IMPLEMENTATION_PLAN.md`.
+- [x] Implement `shared/src/constants.ts` with game timings, room constants, 8 avatars, and 4 bluff emotes.
+- [x] Implement `shared/src/types.ts` with strict domain, projected state, and match summary types.
+- [x] Implement `shared/src/protocol.ts` with complete `ClientToServerEvents` and `ServerToClientEvents` interfaces matching `docs/NETWORK_PROTOCOL.md`.
+- [x] Implement `shared/src/schemas.ts` with Zod validators for all client payloads and export everything from `shared/src/index.ts`.
+- [x] Write `shared/tests/schemas.test.ts` testing valid and malformed payloads (oversized names, bad room codes, unknown avatar/emote IDs).
+- [x] Build `@tokka/shared`, verify `npm run check` passes (including `check:docs` verifying every event in `protocol.ts` is documented in `NETWORK_PROTOCOL.md`), and mark Contract Lock `Locked` in `docs/IMPLEMENTATION_PLAN.md`.
 
 ## Acceptance Checks
 - **Automated:** `npm run check` passes; `shared/tests/schemas.test.ts` passes all cases; `npm run build -w @tokka/shared` emits clean `.d.ts` and `.js` files.
