@@ -41,7 +41,7 @@ Only the current Lock Holder may modify `shared/` contract files. Once `FND-02` 
 | ID | Chunk | Depends | Blocking `PD-*` | Status | Owner | Spec |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | `ENG-01` | Pure Game State Machine & Unit Tests | `FND-02` | `PD-05`, `PD-06`, `PD-07`, `PD-08`, `PD-10` | `[~]` | Antigravity (2026-12-02) | [ENG-01](file:///d:/docoumant/Sublime%20code/Tokka/docs/plan/engine/ENG-01-game-state-machine.md) |
-| `GFX-01` | 2D Courtyard Soil Stage & Cartoon Rigs | `FND-02`, `FND-03` | `PD-01`, `PD-03` | `[ ]` | — | [GFX-01](file:///d:/docoumant/Sublime%20code/Tokka/docs/plan/gameplay-2d/GFX-01-canvas-stage-and-characters.md) |
+| `GFX-01` | 2D Courtyard Soil Stage & Cartoon Rigs | `FND-02`, `FND-03` | `PD-01`, `PD-03` | `[~]` | Antigravity (2026-12-02) | [GFX-01](file:///d:/docoumant/Sublime%20code/Tokka/docs/plan/gameplay-2d/GFX-01-canvas-stage-and-characters.md) |
 
 ### Wave 4 — Real-Time Server, Bots, Slap Animations & Audio
 | ID | Chunk | Depends | Blocking `PD-*` | Status | Owner | Spec |
@@ -49,7 +49,7 @@ Only the current Lock Holder may modify `shared/` contract files. Once `FND-02` 
 | `ENG-02` | Socket.IO Server, Reconnect & Redaction | `ENG-01` | `PD-04`, `PD-10` | `[ ]` | — | [ENG-02](file:///d:/docoumant/Sublime%20code/Tokka/docs/plan/engine/ENG-02-socket-server-and-redaction.md) |
 | `ENG-03` | Server-Side AI Bot Controller | `ENG-01`, `ENG-02` | `PD-02` | `[ ]` | — | [ENG-03](file:///d:/docoumant/Sublime%20code/Tokka/docs/plan/engine/ENG-03-ai-bots.md) |
 | `GFX-02` | Open-Hand Slap, Victim Flinch & POVs | `GFX-01` | `PD-01`, `PD-08` | `[ ]` | — | [GFX-02](file:///d:/docoumant/Sublime%20code/Tokka/docs/plan/gameplay-2d/GFX-02-slap-and-pov-animations.md) |
-| `AUD-01` | Howler.js SFX Engine & Audio Clips | `FND-03` | `PD-09` | `[ ]` | — | [AUD-01](file:///d:/docoumant/Sublime%20code/Tokka/docs/plan/gameplay-2d/AUD-01-howler-sfx.md) |
+| `AUD-01` | Howler.js SFX Engine & Audio Clips | `FND-03` | `PD-09` | `[~]` | Antigravity (2026-12-02) | [AUD-01](file:///d:/docoumant/Sublime%20code/Tokka/docs/plan/gameplay-2d/AUD-01-howler-sfx.md) |
 
 ### Wave 5 — Lobby & Active Gameplay UI
 | ID | Chunk | Depends | Blocking `PD-*` | Status | Owner | Spec |
