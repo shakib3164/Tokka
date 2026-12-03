@@ -30,12 +30,12 @@ Implement the single `socket.io-client` transport boundary (`client/src/services
 4. `TopBar.tsx`, `HowToPlayModal.tsx`, `SettingsModal.tsx`: Persistent header controls with `[Test Slap SFX]` button.
 
 ## Tasks
-- [ ] Implement `sessionStorage.ts` and `socketClient.ts` (connecting `room:state`, `room:toast`, `room:error`, `game:buzzer_go`, `game:false_start`, `game:slap_impact`, `game:emote_broadcast` to Zustand + audio cues).
-- [ ] Build `LandingPanel.tsx` matching `docs/screens/landing-lobby.md`.
-- [ ] Build `WaitingRoomPanel.tsx` & `HostSettingsPanel.tsx` matching `docs/screens/room-waiting.md`.
-- [ ] Build `TopBar.tsx`, `HowToPlayModal.tsx`, and `SettingsModal.tsx` matching `docs/screens/how-to-play-and-settings.md`.
-- [ ] Wire `LobbyPage.tsx` and update `App.tsx` to initialize socket reconnect on mount.
-- [ ] Run `npm run check` and verify zero ESLint `no-socket-in-renderer-or-ui` violations (`features/lobby/` calls `socketService`, never `socket.io-client`).
+- [x] Implement `sessionStorage.ts` and `socketClient.ts` (connecting `room:state`, `room:toast`, `room:error`, `game:buzzer_go`, `game:false_start`, `game:slap_impact`, `game:emote_broadcast` to Zustand + audio cues).
+- [x] Build `LandingPanel.tsx` matching `docs/screens/landing-lobby.md`.
+- [x] Build `WaitingRoomPanel.tsx` & `HostSettingsPanel.tsx` matching `docs/screens/room-waiting.md`.
+- [x] Build `TopBar.tsx`, `HowToPlayModal.tsx`, and `SettingsModal.tsx` matching `docs/screens/how-to-play-and-settings.md`.
+- [x] Wire `LobbyPage.tsx` and update `App.tsx` to initialize socket reconnect on mount.
+- [x] Run `npm run check` and verify zero ESLint `no-socket-in-renderer-or-ui` violations (`features/lobby/` calls `socketService`, never `socket.io-client`).
 
 ## Acceptance Checks
 - **Automated:** `npm run check` passes.
