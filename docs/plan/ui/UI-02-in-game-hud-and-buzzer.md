@@ -29,11 +29,11 @@ Assemble the live gameplay screen (`GameStagePage.tsx`) pairing the 60fps `Canva
 5. `useGameplayAudio.ts`: Triggers `countdown_tick`, `buzzer_go`, `false_start` (Attackers only!), `footsteps`, `slap_smack` (at `680ms` impact), and `emote_pop` in sync with authoritative state transitions.
 
 ## Tasks
-- [ ] Build `GameHeaderHud.tsx` and `useGameplayAudio.ts` hooking phase transitions & impact timestamps to `audioEngine`.
-- [ ] Build `AttackerBuzzerHud.tsx` (`Space` shortcut + mobile giant button + false-start state) and `BluffEmoteBar.tsx` (`1.5s` cooldown).
-- [ ] Build `VictimGuessHud.tsx` (blindfolded status banner + suspect quick-pick bar).
-- [ ] Assemble `client/src/pages/GameStagePage.tsx` composing `GameHeaderHud`, `CanvasStage` (with `onSelectAttacker`), and role HUD inside `100dvh` without vertical scroll overflow.
-- [ ] Run `npm run check` and verify zero cross-feature imports (`features/gameplay` does not import `features/lobby`).
+- [x] Build `GameHeaderHud.tsx` and `useGameplayAudio.ts` hooking phase transitions & impact timestamps to `audioEngine`.
+- [x] Build `AttackerBuzzerHud.tsx` (`Space` shortcut + mobile giant button + false-start state) and `BluffEmoteBar.tsx` (`1.5s` cooldown).
+- [x] Build `VictimGuessHud.tsx` (blindfolded status banner + suspect quick-pick bar).
+- [x] Assemble `client/src/pages/GameStagePage.tsx` composing `GameHeaderHud`, `CanvasStage` (with `onSelectAttacker`), and role HUD inside `100dvh` without vertical scroll overflow.
+- [x] Run `npm run check` and verify zero cross-feature imports (`features/gameplay` does not import `features/lobby`).
 
 ## Acceptance Checks
 - **Automated:** `npm run check` passes.

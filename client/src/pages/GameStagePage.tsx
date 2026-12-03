@@ -1,15 +1,45 @@
-import { Badge } from '../components/Badge';
-import { Card } from '../components/Card';
+import { AttackerBuzzerHud } from '../features/gameplay/AttackerBuzzerHud';
+import { BluffEmoteBar } from '../features/gameplay/BluffEmoteBar';
+import { GameHeaderHud } from '../features/gameplay/GameHeaderHud';
+import { VictimGuessHud } from '../features/gameplay/VictimGuessHud';
+import { useGameplayAudio } from '../features/gameplay/useGameplayAudio';
+import { CanvasStage } from '../game/CanvasStage';
+import { socketService } from '../services/socket';
 import { useGameStore } from '../stores/gameStore';
 
 export function GameStagePage() {
-  const phase = useGameStore((s) => s.roomState?.phase ?? 'ROLE_ASSIGN');
+  const room = useGameStore((s) => s.roomState);
+  const localPlayerId = useGameStore((s) => s.localPlayerId);
+  const onStageImpact = useGameplayAudio();
+
+  if (!room || !room.round) return null;
+
+  const isVictim = room.round.victimId === localPlayerId;
+  const canGuessOnCanvas = isVictim && room.phase === 'GUESS_PHASE';
+
   return (
-    <main className="min-h-dvh flex items-center justify-center p-4">
-      <Card className="w-full max-w-2xl text-center space-y-2">
-        <Badge tone="red">{phase}</Badge>
-        <h2 className="font-display text-2xl font-bold">Game Stage Shell (GFX-01 / UI-02)</h2>
-      </Card>
+    <main className="h-dvh flex flex-col items-center justify-between p-2 sm:p-4 gap-2 overflow-hidden">
+      <GameHeaderHud />
+
+      <div className="relative w-full max-w-5xl flex-1 flex items-center justify-center min-h-0">
+        <CanvasStage
+          interactive={canGuessOnCanvas}
+          onSelectAttacker={(id) => {
+            if (canGuessOnCanvas) socketService.guess(id);
+          }}
+          onStageImpact={onStageImpact}
+        />
+      </div>
+
+      <section className="w-full max-w-5xl px-3 py-2 rounded-2xl bg-sand-cream/95 border-[3px] border-ink shadow-cartoon">
+        {isVictim ? (
+          <VictimGuessHud />
+        ) : room.phase === 'GUESS_PHASE' ? (
+          <BluffEmoteBar />
+        ) : (
+          <AttackerBuzzerHud />
+        )}
+      </section>
     </main>
   );
 }

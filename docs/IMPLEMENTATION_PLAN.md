@@ -55,7 +55,7 @@ Only the current Lock Holder may modify `shared/` contract files. Once `FND-02` 
 | ID | Chunk | Depends | Blocking `PD-*` | Status | Owner | Spec |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | `UI-01` | Socket Service, Lobby & Waiting Room | `ENG-02`, `FND-03`, `AUD-01` | `PD-02`, `PD-04`, `PD-11` | `[x]` | Antigravity (2026-12-03) | [UI-01](file:///d:/docoumant/Sublime%20code/Tokka/docs/plan/ui/UI-01-lobby-and-waiting-room.md) |
-| `UI-02` | In-Game HUD, Buzzer & Guess Controls | `GFX-02`, `AUD-01`, `UI-01` | `PD-05`, `PD-07`, `PD-08`, `PD-11` | `[~]` | Antigravity (2026-12-03) | [UI-02](file:///d:/docoumant/Sublime%20code/Tokka/docs/plan/ui/UI-02-in-game-hud-and-buzzer.md) |
+| `UI-02` | In-Game HUD, Buzzer & Guess Controls | `GFX-02`, `AUD-01`, `UI-01` | `PD-05`, `PD-07`, `PD-08`, `PD-11` | `[x]` | Antigravity (2026-12-03) | [UI-02](file:///d:/docoumant/Sublime%20code/Tokka/docs/plan/ui/UI-02-in-game-hud-and-buzzer.md) |
 
 ### Wave 6 — Reveal, Scoreboard & Match End
 | ID | Chunk | Depends | Blocking `PD-*` | Status | Owner | Spec |
@@ -84,6 +84,7 @@ Only the current Lock Holder may modify `shared/` contract files. Once `FND-02` 
 | `2026-12-03` | `GFX-02` | Antigravity | Implemented open-hand cartoon slap timeline, Victim flinch + dizzy stars + screen shake, capped soil dust particles, blindfolded Victim POV, bluff emote bubbles, and `slapAnimator` tests. | `typecheck`, `lint`, `check:docs`, `build`, and 19/19 `vitest` pass. |
 | `2026-12-03` | `ENG-03` | Antigravity | Implemented server-side `BotController`, friendly bot name/avatar generator, `socketServer` lifecycle hook, and Vitest fake-timer tests for lobby sync, buzzer jitter, false starts, guessing, and emotes. | `typecheck`, `lint`, `check:docs`, `build`, and 21/21 `vitest` pass. |
 | `2026-12-03` | `UI-01` | Antigravity | Built typed `socketService` + `sessionStorage` reconnect, Landing screen (create/join/8-avatar picker), Waiting Room (roster, Ready, host settings & AI bot toggle), TopBar, Rules & Audio Settings modals. | `typecheck`, `lint`, `check:docs`, `build`, and 21/21 `vitest` pass. |
+| `2026-12-03` | `UI-02` | Antigravity | Built live `GameStagePage` (`100dvh`), `GameHeaderHud`, `AttackerBuzzerHud` (`Space` + giant mobile tap), `BluffEmoteBar` (`1.5s` cooldown), `VictimGuessHud` (canvas + quick-pick), and `useGameplayAudio`. | `typecheck`, `lint`, `check:docs`, `build`, and 21/21 `vitest` pass. |
 
 ---
 
