@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { Badge } from '../../components/Badge';
 import { Card } from '../../components/Card';
+import { useT } from '../../i18n/translations';
 import { audioEngine } from '../../services/audio';
 import { useGameStore } from '../../stores/gameStore';
 import { LiveScoreStrip } from './LiveScoreStrip';
@@ -8,6 +9,7 @@ import { LiveScoreStrip } from './LiveScoreStrip';
 export function RoundRevealOverlay() {
   const room = useGameStore((s) => s.roomState);
   const playedRoundRef = useRef<number>(0);
+  const t = useT();
 
   const round = room?.round;
   const caught = Boolean(round && round.guessedAttackerId && round.guessedAttackerId === round.slapperId);
@@ -29,22 +31,24 @@ export function RoundRevealOverlay() {
       <Card className="w-full max-w-lg text-center space-y-3 shadow-cartoon-lg">
         <div className="flex justify-center">
           <Badge tone={caught ? 'green' : 'red'}>
-            {caught ? 'CAUGHT RED-HANDED!' : round.guessedAttackerId ? 'CLEAN GETAWAY!' : "TIME'S UP!"}
+            {caught ? t.caughtRedHanded : round.guessedAttackerId ? t.cleanGetaway : t.timesUp}
           </Badge>
         </div>
 
         <p className="font-display text-xl font-bold">
-          {slapper?.name ?? 'Someone'} slapped {victim?.name ?? 'Victim'}!
+          {slapper?.name ?? ''} {t.slappedText} {victim?.name ?? ''}!
         </p>
 
         <p className="text-sm font-bold text-soil-dark">
-          {guessed ? `${victim?.name ?? 'Victim'} guessed ${guessed.name}.` : `${victim?.name ?? 'Victim'} ran out of time!`}
+          {guessed
+            ? `${victim?.name ?? ''} ${t.guessedText} ${guessed.name}।`
+            : `${victim?.name ?? ''} ${t.ranOutOfTime}`}
         </p>
 
         <div className="py-1.5 px-3 rounded-xl bg-parchment border-2 border-ink font-display font-bold text-sm">
           {round.roleSwapped
-            ? `ROLE SWAP! ${slapper?.name ?? 'Slapper'} is the new Victim!`
-            : `${victim?.name ?? 'Victim'} stays on the stool!`}
+            ? `${t.roleSwapText} ${slapper?.name ?? ''} — ${t.victimRole}!`
+            : `${victim?.name ?? ''} ${t.staysOnStoolText}`}
         </div>
 
         <LiveScoreStrip players={room.players} winnerId={round.roundWinnerId} />

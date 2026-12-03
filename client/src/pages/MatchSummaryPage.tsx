@@ -2,9 +2,11 @@ import { AvatarPreview } from '../components/AvatarPreview';
 import { Badge } from '../components/Badge';
 import { Button } from '../components/Button';
 import { Card } from '../components/Card';
+import { LanguageToggle } from '../components/LanguageToggle';
 import { VolumeControl } from '../components/VolumeControl';
 import { AwardsGrid } from '../features/results/AwardsGrid';
 import { PodiumView } from '../features/results/PodiumView';
+import { useT } from '../i18n/translations';
 import { audioEngine } from '../services/audio';
 import { socketService } from '../services/socket';
 import { useGameStore } from '../stores/gameStore';
@@ -12,6 +14,7 @@ import { useGameStore } from '../stores/gameStore';
 export function MatchSummaryPage() {
   const room = useGameStore((s) => s.roomState);
   const localPlayerId = useGameStore((s) => s.localPlayerId);
+  const t = useT();
   if (!room || !room.matchSummary) return null;
 
   const { rankedPlayers, awards } = room.matchSummary;
@@ -20,12 +23,15 @@ export function MatchSummaryPage() {
   return (
     <main className="min-h-dvh flex flex-col items-center justify-center p-4 gap-4">
       <div className="w-full max-w-2xl flex items-center justify-between">
-        <Badge tone="gold">MATCH COMPLETE</Badge>
-        <VolumeControl service={audioEngine} compact />
+        <Badge tone="gold">{t.matchComplete}</Badge>
+        <div className="flex items-center gap-2">
+          <LanguageToggle />
+          <VolumeControl service={audioEngine} compact />
+        </div>
       </div>
 
       <Card className="w-full max-w-2xl space-y-5">
-        <h1 className="font-display text-3xl font-bold text-center">Courtyard Champions</h1>
+        <h1 className="font-display text-3xl font-bold text-center">{t.courtyardChampions}</h1>
         <PodiumView ranked={rankedPlayers} />
         <AwardsGrid awards={awards} />
 
@@ -37,7 +43,7 @@ export function MatchSummaryPage() {
                 <AvatarPreview avatarId={p.avatarId} size={28} />
                 <span>{p.name}</span>
               </div>
-              <span className="font-mono">{p.score} pts</span>
+              <span className="font-mono">{p.score} {t.pts}</span>
             </div>
           ))}
         </div>
@@ -45,15 +51,15 @@ export function MatchSummaryPage() {
         <div className="flex flex-wrap justify-between items-center gap-2 pt-2">
           {isHost ? (
             <Button variant="primary" size="lg" className="flex-1" onClick={() => socketService.playAgain()}>
-              Play Again
+              {t.playAgain}
             </Button>
           ) : (
             <span className="font-bold text-sm text-soil-dark flex-1 text-center">
-              Waiting for Host to play again...
+              {t.waitingHostPlayAgain}
             </span>
           )}
           <Button variant="secondary" onClick={() => socketService.leaveRoom()}>
-            Leave Room
+            {t.leaveRoom}
           </Button>
         </div>
       </Card>

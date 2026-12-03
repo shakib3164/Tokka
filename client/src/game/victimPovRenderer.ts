@@ -1,4 +1,5 @@
 import type { Player } from '@tokka/shared';
+import { getT } from '../i18n/translations';
 import { drawCharacter } from './characterRig';
 import { STAGE_HEIGHT, STAGE_WIDTH, STOOL_POS } from './constants';
 import { drawComicBurst, drawDizzyStars } from './particles';
@@ -26,7 +27,7 @@ export function drawVictimBlindfoldPov(
   });
 
   if (frame) {
-    drawComicBurst(ctx, STOOL_POS.x + 85, STOOL_POS.y - 165, frame.impactIntensity, 'WHACK!');
+    drawComicBurst(ctx, STOOL_POS.x + 85, STOOL_POS.y - 165, frame.impactIntensity, getT().whackBurst);
     drawDizzyStars(ctx, STOOL_POS.x, STOOL_POS.y - 185, timeSec, frame.victimFlinch);
   }
 

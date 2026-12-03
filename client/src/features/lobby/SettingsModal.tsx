@@ -1,14 +1,16 @@
 import { Button } from '../../components/Button';
 import { Modal } from '../../components/Modal';
 import { VolumeControl } from '../../components/VolumeControl';
+import { useT } from '../../i18n/translations';
 import { audioEngine } from '../../services/audio';
 
 export function SettingsModal({ open, onClose }: { open: boolean; onClose: () => void }) {
+  const t = useT();
   return (
-    <Modal open={open} title="Audio Settings" onClose={onClose}>
+    <Modal open={open} title={t.audioSettingsTitle} onClose={onClose}>
       <div className="space-y-4">
         <div className="flex items-center justify-between gap-3">
-          <span className="font-display font-bold">Master Volume</span>
+          <span className="font-display font-bold">{t.masterVolume}</span>
           <VolumeControl service={audioEngine} />
         </div>
         <Button
@@ -19,7 +21,7 @@ export function SettingsModal({ open, onClose }: { open: boolean; onClose: () =>
             audioEngine.play('slap_smack');
           }}
         >
-          Test Slap SFX
+          {t.testSlapSfx}
         </Button>
       </div>
     </Modal>

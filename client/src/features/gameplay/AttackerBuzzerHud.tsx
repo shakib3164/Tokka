@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Hand } from 'lucide-react';
 import { Badge } from '../../components/Badge';
 import { Button } from '../../components/Button';
+import { useT } from '../../i18n/translations';
 import { socketService } from '../../services/socket';
 import { useGameStore } from '../../stores/gameStore';
 
@@ -9,6 +10,7 @@ export function AttackerBuzzerHud() {
   const room = useGameStore((s) => s.roomState);
   const localPlayerId = useGameStore((s) => s.localPlayerId);
   const [countdownStep, setCountdownStep] = useState<number>(3);
+  const t = useT();
 
   const phase = room?.phase;
   const round = room?.round;
@@ -46,7 +48,7 @@ export function AttackerBuzzerHud() {
     const victim = room.players.find((p) => p.id === round.victimId);
     return (
       <div className="text-center font-display text-lg font-bold py-3">
-        {victim?.name ?? 'Victim'} is taking the stool... Get ready to slap!
+        {victim?.name ?? t.victimRole} {t.takingStool}
       </div>
     );
   }
@@ -57,7 +59,7 @@ export function AttackerBuzzerHud() {
     return (
       <div className="flex items-center justify-center gap-2 py-3">
         <Badge tone={isMe ? 'green' : 'gold'}>
-          {isMe ? 'YOU LANDED THE TOKKA!' : `${slapper?.name ?? 'Someone'} landed the slap!`}
+          {isMe ? t.youLandedSlap : `${slapper?.name ?? ''} ${t.landedSlap}`}
         </Badge>
       </div>
     );
@@ -66,7 +68,7 @@ export function AttackerBuzzerHud() {
   if (isLocked) {
     return (
       <div className="flex items-center justify-center py-3">
-        <Badge tone="red">FALSE START! Locked out this round</Badge>
+        <Badge tone="red">{t.falseStartLocked}</Badge>
       </div>
     );
   }
@@ -80,7 +82,7 @@ export function AttackerBuzzerHud() {
       onClick={() => socketService.buzz()}
     >
       <Hand className="w-7 h-7" />
-      {isGo ? 'SLAP NOW! [SPACE]' : countdownStep > 0 ? `WAIT... ${countdownStep}` : 'STEADY...'}
+      {isGo ? t.slapNowBtn : countdownStep > 0 ? `${t.waitPrefix} ${countdownStep}` : t.steadyBtn}
     </Button>
   );
 }

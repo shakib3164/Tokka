@@ -1,4 +1,5 @@
 import type { BluffEmoteId } from '@tokka/shared';
+import { getT } from '../i18n/translations';
 import { useGameStore } from '../stores/gameStore';
 import { drawCharacter } from './characterRig';
 import { HITBOX_RADIUS, STAGE_HEIGHT, STAGE_WIDTH, STOOL_POS } from './constants';
@@ -191,7 +192,7 @@ export class StageController {
         isSelf: victim.id === localPlayerId,
       });
       if (slapFrame) {
-        drawComicBurst(ctx, STOOL_POS.x + 40, STOOL_POS.y - 130, slapFrame.impactIntensity, 'TOKKA!');
+        drawComicBurst(ctx, STOOL_POS.x + 40, STOOL_POS.y - 130, slapFrame.impactIntensity, getT().tokkaBurst);
         drawDizzyStars(ctx, STOOL_POS.x, STOOL_POS.y - 155, timeSec, slapFrame.victimFlinch);
       }
     }

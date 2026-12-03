@@ -1,18 +1,13 @@
 import { useEffect, useState } from 'react';
 import { BLUFF_EMOTES, EMOTE_COOLDOWN_MS, type BluffEmoteId } from '@tokka/shared';
 import { Button } from '../../components/Button';
+import { useT } from '../../i18n/translations';
 import { socketService } from '../../services/socket';
-
-const EMOTE_LABELS: Record<BluffEmoteId, string> = {
-  whistle: '♪ Whistle',
-  sweat: '💧 Sweat',
-  point: '👉 Point',
-  smirk: '😏 Smirk',
-};
 
 export function BluffEmoteBar() {
   const [cooldownUntil, setCooldownUntil] = useState(0);
   const [nowMs, setNowMs] = useState(() => Date.now());
+  const t = useT();
   const onCooldown = nowMs < cooldownUntil;
 
   useEffect(() => {
@@ -31,7 +26,7 @@ export function BluffEmoteBar() {
 
   return (
     <div className="flex flex-col items-center gap-1.5">
-      <span className="text-xs font-bold uppercase text-soil-dark">Act Innocent (Bluff Emotes)</span>
+      <span className="text-xs font-bold uppercase text-soil-dark">{t.actInnocent}</span>
       <div className="flex flex-wrap justify-center gap-2">
         {BLUFF_EMOTES.map((emote) => (
           <Button
@@ -41,7 +36,7 @@ export function BluffEmoteBar() {
             disabled={onCooldown}
             onClick={() => trigger(emote)}
           >
-            {EMOTE_LABELS[emote]}
+            {t.emotes[emote]}
           </Button>
         ))}
       </div>

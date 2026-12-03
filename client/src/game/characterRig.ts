@@ -1,4 +1,5 @@
 import { AVATARS } from '@tokka/shared';
+import { getT } from '../i18n/translations';
 import { INK_COLOR, INK_WIDTH } from './constants';
 import type { CharacterRenderParams } from './types';
 
@@ -143,7 +144,7 @@ export function drawCharacter(ctx: CanvasRenderingContext2D, p: CharacterRenderP
   // Nameplate
   ctx.font = '700 22px "Nunito", sans-serif';
   ctx.textAlign = 'center';
-  const label = p.isSelf ? `${p.name} (You)` : p.name;
+  const label = p.isSelf ? `${p.name} ${getT().youTag}` : p.name;
   const w = Math.max(96, ctx.measureText(label).width + 24);
   ctx.fillStyle = p.isSelf ? '#F4A226' : '#FFF6E6';
   ctx.beginPath();

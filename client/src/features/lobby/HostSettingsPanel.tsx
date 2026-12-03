@@ -8,6 +8,7 @@ import {
 } from '@tokka/shared';
 import { Bot } from 'lucide-react';
 import { Card } from '../../components/Card';
+import { useT } from '../../i18n/translations';
 import { socketService } from '../../services/socket';
 
 interface HostSettingsPanelProps {
@@ -18,6 +19,7 @@ interface HostSettingsPanelProps {
 
 export function HostSettingsPanel({ settings, isHost, humanCount }: HostSettingsPanelProps) {
   const maxBots = Math.max(0, MAX_PLAYERS - humanCount);
+  const t = useT();
 
   const pillCls = (active: boolean) =>
     `min-h-[44px] px-3 rounded-xl border-2 border-ink font-display font-bold text-sm cursor-pointer disabled:opacity-50 ${
@@ -27,12 +29,12 @@ export function HostSettingsPanel({ settings, isHost, humanCount }: HostSettings
   return (
     <Card tone="parchment" className="flex flex-col gap-3">
       <div className="flex items-center justify-between">
-        <h3 className="font-display text-lg font-bold">Match Settings</h3>
-        {!isHost && <span className="text-xs font-bold text-soil-dark">Host controls</span>}
+        <h3 className="font-display text-lg font-bold">{t.matchSettings}</h3>
+        {!isHost && <span className="text-xs font-bold text-soil-dark">{t.hostControls}</span>}
       </div>
 
       <div className="space-y-1">
-        <span className="text-xs font-bold uppercase text-soil-dark">Rounds</span>
+        <span className="text-xs font-bold uppercase text-soil-dark">{t.rounds}</span>
         <div className="flex flex-wrap gap-2">
           {ROUND_LIMIT_OPTIONS.map((opt: RoundLimit) => (
             <button
@@ -42,14 +44,14 @@ export function HostSettingsPanel({ settings, isHost, humanCount }: HostSettings
               onClick={() => socketService.updateSettings({ roundLimit: opt })}
               className={pillCls(settings.roundLimit === opt)}
             >
-              {opt === null ? 'Endless' : opt}
+              {opt === null ? t.endless : opt}
             </button>
           ))}
         </div>
       </div>
 
       <div className="space-y-1">
-        <span className="text-xs font-bold uppercase text-soil-dark">Guess Timer</span>
+        <span className="text-xs font-bold uppercase text-soil-dark">{t.guessTimer}</span>
         <div className="flex flex-wrap gap-2">
           {GUESS_DURATION_OPTIONS.map((sec: GuessDurationSec) => (
             <button
@@ -67,7 +69,7 @@ export function HostSettingsPanel({ settings, isHost, humanCount }: HostSettings
 
       <div className="flex items-center justify-between gap-2 pt-1 border-t-2 border-ink/15">
         <span className="inline-flex items-center gap-1.5 font-display font-bold text-sm">
-          <Bot className="w-4 h-4" /> Fill with AI Bots
+          <Bot className="w-4 h-4" /> {t.fillBots}
         </span>
         <button
           type="button"
@@ -79,13 +81,13 @@ export function HostSettingsPanel({ settings, isHost, humanCount }: HostSettings
           }}
           className={pillCls(settings.botsEnabled)}
         >
-          {settings.botsEnabled ? 'ON' : 'OFF'}
+          {settings.botsEnabled ? t.on : t.off}
         </button>
       </div>
 
       {settings.botsEnabled && (
         <div className="flex items-center justify-between gap-2">
-          <span className="text-xs font-bold uppercase text-soil-dark">Bot Count</span>
+          <span className="text-xs font-bold uppercase text-soil-dark">{t.botCount}</span>
           <div className="flex items-center gap-2">
             <button
               type="button"
