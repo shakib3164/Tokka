@@ -24,7 +24,7 @@ export function VictimGuessHud() {
   return (
     <div className="flex flex-col items-center gap-2">
       <span className="font-display font-bold text-sm uppercase text-ink">{t.tapSuspect}</span>
-      <div className="flex flex-wrap justify-center gap-2">
+      <div className="flex flex-wrap justify-center gap-1.5 sm:gap-2 max-h-[24dvh] overflow-y-auto py-0.5">
         {suspects.map((s) => (
           <Button key={s.id} variant="primary" size="sm" onClick={() => socketService.guess(s.id)}>
             <AvatarPreview avatarId={s.avatarId} size={26} />

@@ -16,11 +16,11 @@ export function PodiumView({ ranked }: { ranked: RankedPlayer[] }) {
   const displayOrder = [top3[1], top3[0], top3[2]].filter((p): p is RankedPlayer => Boolean(p));
 
   return (
-    <div className="flex items-end justify-center gap-3 pt-4">
+    <div className="flex items-end justify-center gap-2 sm:gap-3 pt-4 w-full">
       {displayOrder.map((p) => {
         const barCls = HEIGHTS[p.rank] ?? 'h-14 bg-parchment';
         return (
-          <div key={p.playerId} className="flex flex-col items-center gap-1.5 w-28 sm:w-32">
+          <div key={p.playerId} className="flex flex-col items-center gap-1.5 flex-1 max-w-[128px] min-w-0">
             <AvatarPreview avatarId={p.avatarId} size={p.rank === 1 ? 62 : 50} />
             <span className="font-display font-bold text-sm truncate max-w-full">{p.name}</span>
             <Badge tone={p.rank === 1 ? 'gold' : 'neutral'}>{p.score} {t.pts}</Badge>

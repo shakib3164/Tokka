@@ -48,17 +48,17 @@ export function MatchSummaryPage() {
           ))}
         </div>
 
-        <div className="flex flex-wrap justify-between items-center gap-2 pt-2">
+        <div className="flex flex-col sm:flex-row sm:items-center gap-2 pt-2">
           {isHost ? (
-            <Button variant="primary" size="lg" className="flex-1" onClick={() => socketService.playAgain()}>
+            <Button variant="primary" size="lg" className="w-full sm:flex-1" onClick={() => socketService.playAgain()}>
               {t.playAgain}
             </Button>
           ) : (
-            <span className="font-bold text-sm text-soil-dark flex-1 text-center">
+            <span className="font-bold text-sm text-soil-dark sm:flex-1 text-center">
               {t.waitingHostPlayAgain}
             </span>
           )}
-          <Button variant="secondary" onClick={() => socketService.leaveRoom()}>
+          <Button variant="secondary" className="w-full sm:w-auto" onClick={() => socketService.leaveRoom()}>
             {t.leaveRoom}
           </Button>
         </div>

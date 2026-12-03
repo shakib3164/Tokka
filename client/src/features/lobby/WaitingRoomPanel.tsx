@@ -53,7 +53,7 @@ export function WaitingRoomPanel({ room, localPlayerId }: { room: ProjectedRoomS
                   <AvatarPreview avatarId={p.avatarId} size={38} />
                   <span className="font-bold truncate">{p.name}{p.id === localPlayerId ? ` ${t.youTag}` : ''}</span>
                 </div>
-                <div className="flex items-center gap-1.5 shrink-0">
+                <div className="flex flex-wrap items-center justify-end gap-1 shrink-0">
                   {p.isHost && <Badge tone="gold"><Crown className="w-3 h-3" /> {t.host}</Badge>}
                   {p.isBot && <Badge tone="plum">{t.bot}</Badge>}
                   {!p.connected && <Badge tone="red">{t.reconnecting}</Badge>}

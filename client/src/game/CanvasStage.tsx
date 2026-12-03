@@ -50,7 +50,7 @@ export function CanvasStage({ onSelectAttacker, onStageImpact, interactive = fal
   return (
     <div
       ref={wrapRef}
-      className="w-full h-full min-h-[280px] sm:h-auto sm:aspect-video sm:max-h-[68dvh] rounded-2xl border-[3px] border-ink shadow-cartoon-lg overflow-hidden bg-soil-warm"
+      className="w-full h-full min-h-[220px] sm:min-h-0 sm:h-auto sm:aspect-video sm:max-h-[68dvh] rounded-2xl border-[3px] border-ink shadow-cartoon-lg overflow-hidden bg-soil-warm"
     >
       <canvas
         ref={canvasRef}

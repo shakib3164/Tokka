@@ -27,8 +27,8 @@ export function RoundRevealOverlay() {
   const guessed = room.players.find((p) => p.id === round.guessedAttackerId);
 
   return (
-    <div className="absolute inset-0 z-20 flex items-end sm:items-center justify-center p-3 bg-ink/35">
-      <Card className="w-full max-w-lg text-center space-y-3 shadow-cartoon-lg">
+    <div className="absolute inset-0 z-20 flex items-center justify-center p-2 sm:p-3 bg-ink/35">
+      <Card className="w-full max-w-lg max-h-full overflow-y-auto text-center space-y-2 sm:space-y-3 shadow-cartoon-lg p-3 sm:p-4">
         <div className="flex justify-center">
           <Badge tone={caught ? 'green' : 'red'}>
             {caught ? t.caughtRedHanded : round.guessedAttackerId ? t.cleanGetaway : t.timesUp}
