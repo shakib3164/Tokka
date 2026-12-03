@@ -60,7 +60,7 @@ Only the current Lock Holder may modify `shared/` contract files. Once `FND-02` 
 ### Wave 6 — Reveal, Scoreboard & Match End
 | ID | Chunk | Depends | Blocking `PD-*` | Status | Owner | Spec |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `UI-03` | Round Reveal, Role Swap & Match Summary | `UI-02` | `PD-06` | `[ ]` | — | [UI-03](file:///d:/docoumant/Sublime%20code/Tokka/docs/plan/ui/UI-03-reveal-and-match-summary.md) |
+| `UI-03` | Round Reveal, Role Swap & Match Summary | `UI-02` | `PD-06` | `[~]` | Antigravity (2026-12-03) | [UI-03](file:///d:/docoumant/Sublime%20code/Tokka/docs/plan/ui/UI-03-reveal-and-match-summary.md) |
 
 ### Wave 7 — QA, Performance & Production Release
 | ID | Chunk | Depends | Blocking `PD-*` | Status | Owner | Spec |
