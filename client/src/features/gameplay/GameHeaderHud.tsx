@@ -76,7 +76,7 @@ export function GameHeaderHud() {
         <VolumeControl service={audioEngine} compact />
       </div>
     </header>
-    <HowToPlayModal open={howToOpen} onClose={() => setHowToOpen(false)} />
+    <HowToPlayModal open={howToOpen} onClose={() => setHowToOpen(false)} allowTutorialReplay />
     </>
   );
 }
