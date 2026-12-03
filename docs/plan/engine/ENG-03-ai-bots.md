@@ -25,11 +25,11 @@ Implement server-side AI bots so a single player or duo can host and play a full
 3. Cancel all pending bot timers cleanly on phase change, player departure, or room deletion.
 
 ## Tasks
-- [ ] Create `server/src/bots/botNames.ts` with friendly bot display names and avatar picker helper.
-- [ ] Implement `server/src/bots/botController.ts` scheduling and cancelling bot buzzer, guess, and emote timers cleanly.
-- [ ] Hook `botController` into `server/src/transport/socketServer.ts` on state transitions and lobby settings updates.
-- [ ] Write `server/tests/bots/botController.test.ts` using Vitest fake timers to verify bot sync, reaction delays, false starts, guessing, and timer cleanup.
-- [ ] Run `npm run check` and confirm zero failures or leaked timers.
+- [x] Create `server/src/bots/botNames.ts` with friendly bot display names and avatar picker helper.
+- [x] Implement `server/src/bots/botController.ts` scheduling and cancelling bot buzzer, guess, and emote timers cleanly.
+- [x] Hook `botController` into `server/src/transport/socketServer.ts` on state transitions and lobby settings updates.
+- [x] Write `server/tests/bots/botController.test.ts` using Vitest fake timers to verify bot sync, reaction delays, false starts, guessing, and timer cleanup.
+- [x] Run `npm run check` and confirm zero failures or leaked timers.
 
 ## Acceptance Checks
 - **Automated:** `npm run check` passes; `botController.test.ts` passes cleanly with fake timers.

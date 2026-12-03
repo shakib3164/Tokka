@@ -1,6 +1,7 @@
 import type { Server as HttpServer } from 'node:http';
 import type { ClientToServerEvents, GamePhase, ServerToClientEvents } from '@tokka/shared';
 import { Server } from 'socket.io';
+import { BotController } from '../bots/botController.js';
 import { reduceRoom, type EngineAction } from '../engine/index.js';
 import { applyEngineEffects } from './broadcaster.js';
 import { RoomStore, type ServerRoomRecord } from './roomStore.js';
@@ -22,7 +23,8 @@ export function attachSocketServer(
     cors: { origin: options?.corsOrigin ?? '*' },
   });
   const store = new RoomStore();
-  store.startCleanup();
+  const bots = new BotController();
+  store.startCleanup((code) => bots.clearRoom(code));
 
   const onPhaseAdvance = (roomCode: string) => (expectedPhase: GamePhase, roundNumber: number) => {
     dispatch(roomCode, { type: 'TIMER_PHASE_ADVANCE', expectedPhase, roundNumber });
@@ -38,6 +40,7 @@ export function attachSocketServer(
       clearPhaseTimer(rec);
     }
     applyEngineEffects(io, rec, result.effects, onPhaseAdvance(roomCode));
+    bots.onRoomUpdated(rec.state, dispatch);
     options?.onRoomUpdated?.(rec);
   };
 
@@ -48,6 +51,7 @@ export function attachSocketServer(
     dispatch(roomCode, { type: 'REMOVE_PLAYER', playerId });
     const updated = store.rooms.get(roomCode);
     if (updated && updated.state.players.every((p) => p.isBot)) {
+      bots.clearRoom(roomCode);
       store.deleteRoom(roomCode);
     }
   };
@@ -61,6 +65,7 @@ export function attachSocketServer(
     store,
     dispatch,
     async close() {
+      bots.clearAll();
       store.stopCleanup();
       for (const code of [...store.rooms.keys()]) {
         store.deleteRoom(code);
