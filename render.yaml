@@ -2,6 +2,7 @@ services:
   - type: web
     name: tokka
     runtime: node
+    region: singapore
     plan: free
     buildCommand: npm ci --include=dev && npm run build
     startCommand: NODE_ENV=production node server/dist/index.js
