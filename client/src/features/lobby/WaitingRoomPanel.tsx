@@ -43,10 +43,10 @@ export function WaitingRoomPanel({ room, localPlayerId }: { room: ProjectedRoomS
         <Badge tone="teal">{room.players.length} / {MAX_PLAYERS} {t.playersCount}</Badge>
       </Card>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-start">
         <Card className="flex flex-col gap-3">
           <h3 className="font-display text-lg font-bold">{t.playersTitle}</h3>
-          <div className="space-y-2">
+          <div className="space-y-2 max-h-[340px] overflow-y-auto pr-1">
             {room.players.map((p) => (
               <div key={p.id} className="flex items-center justify-between gap-2 p-2 rounded-xl bg-parchment border-2 border-ink">
                 <div className="flex items-center gap-2 min-w-0">

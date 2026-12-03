@@ -10,7 +10,7 @@ export function LobbyPage() {
   const t = useT();
 
   return (
-    <main className="min-h-dvh flex flex-col items-center justify-center p-4 gap-5">
+    <main className={`min-h-dvh flex flex-col items-center p-4 gap-5 ${roomState ? 'justify-start pt-4 sm:pt-8' : 'justify-center'}`}>
       <TopBar />
       {!roomState ? (
         <>
