@@ -21,6 +21,8 @@ export function attachSocketServer(
 ): SocketServerHandle {
   const io = new Server<ClientToServerEvents, ServerToClientEvents>(httpServer, {
     cors: { origin: options?.corsOrigin ?? '*' },
+    pingInterval: 15000,
+    pingTimeout: 30000,
   });
   const store = new RoomStore();
   const bots = new BotController();

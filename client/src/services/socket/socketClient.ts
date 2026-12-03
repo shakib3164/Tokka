@@ -22,6 +22,7 @@ function resolveServerUrl(): string {
 
 class SocketService {
   private socket: TokkaClientSocket | null = null;
+  private visibilityHandler: (() => void) | null = null;
 
   connect(): void {
     if (this.socket) return;
@@ -31,10 +32,19 @@ class SocketService {
     const socket: TokkaClientSocket = io(resolveServerUrl(), { autoConnect: true });
     this.socket = socket;
 
+    if (typeof document !== 'undefined' && !this.visibilityHandler) {
+      this.visibilityHandler = () => {
+        if (document.visibilityState === 'visible' && this.socket?.disconnected) {
+          this.socket.connect();
+        }
+      };
+      document.addEventListener('visibilitychange', this.visibilityHandler);
+    }
+
     socket.on('connect', () => {
       useGameStore.getState().setConnectionStatus('connected');
       const saved = loadStoredSession();
-      if (saved && !useGameStore.getState().roomState) {
+      if (saved) {
         socket.emit(
           'room:join',
           { roomCode: saved.roomCode, name: saved.name, avatarId: saved.avatarId, sessionToken: saved.sessionToken },
@@ -43,6 +53,7 @@ class SocketService {
               useGameStore.getState().setSession(res.playerId, useGameStore.getState().roomState);
             } else {
               clearStoredSession();
+              useGameStore.getState().resetRoom();
             }
           },
         );
@@ -68,6 +79,10 @@ class SocketService {
   }
 
   disconnect(): void {
+    if (typeof document !== 'undefined' && this.visibilityHandler) {
+      document.removeEventListener('visibilitychange', this.visibilityHandler);
+      this.visibilityHandler = null;
+    }
     this.socket?.disconnect();
     this.socket = null;
   }
