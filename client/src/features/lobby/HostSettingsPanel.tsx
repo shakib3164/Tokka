@@ -22,8 +22,8 @@ export function HostSettingsPanel({ settings, isHost, humanCount }: HostSettings
   const t = useT();
 
   const pillCls = (active: boolean) =>
-    `min-h-[44px] px-3 rounded-xl border-2 border-ink font-display font-bold text-sm cursor-pointer disabled:opacity-50 ${
-      active ? 'bg-sun-gold text-ink shadow-cartoon' : 'bg-sand-cream text-ink/80 hover:bg-white'
+    `min-h-[44px] px-3 rounded-xl border-2 border-ink font-display font-bold text-sm cursor-pointer transition-all active:translate-y-[2px] disabled:opacity-50 ${
+      active ? 'bg-sun-gold text-ink shadow-cartoon active:shadow-cartoon-pressed' : 'bg-sand-cream text-ink/80 hover:bg-sun-gold/40'
     }`;
 
   return (

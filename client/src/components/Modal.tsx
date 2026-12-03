@@ -36,7 +36,7 @@ export function Modal({ open, title, onClose, children }: ModalProps) {
             type="button"
             onClick={onClose}
             aria-label="Close modal"
-            className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-xl border-2 border-ink bg-parchment hover:bg-sun-gold cursor-pointer"
+            className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-xl border-2 border-ink bg-parchment transition-all hover:bg-sun-gold/40 active:translate-y-[2px] cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>

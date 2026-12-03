@@ -7,8 +7,8 @@ const VARIANT_CLS: Record<Variant, string> = {
   primary: 'bg-sun-gold text-ink hover:brightness-105',
   danger: 'bg-slap-red text-white hover:brightness-105',
   success: 'bg-leaf-green text-white hover:brightness-105',
-  secondary: 'bg-parchment text-ink hover:bg-sand-cream',
-  ghost: 'bg-transparent text-ink border-transparent shadow-none hover:bg-parchment/60',
+  secondary: 'bg-parchment text-ink hover:bg-sun-gold/40',
+  ghost: 'bg-transparent text-ink border-transparent shadow-none hover:bg-sun-gold/25',
 };
 
 const SIZE_CLS: Record<Size, string> = {
@@ -30,11 +30,11 @@ export function Button({
   type = 'button',
   ...rest
 }: ButtonProps) {
-  const shadow = variant === 'ghost' ? '' : 'border-[3px] border-ink shadow-cartoon active:translate-y-[3px] active:shadow-cartoon-pressed';
+  const shadow = variant === 'ghost' ? '' : 'border-[3px] border-ink shadow-cartoon active:translate-y-[2px] active:shadow-cartoon-pressed';
   return (
     <button
       type={type}
-      className={`inline-flex items-center justify-center gap-2 font-display font-bold cursor-pointer transition-transform disabled:opacity-50 disabled:cursor-not-allowed disabled:active:translate-y-0 ${shadow} ${VARIANT_CLS[variant]} ${SIZE_CLS[size]} ${className}`}
+      className={`inline-flex items-center justify-center gap-2 font-display font-bold cursor-pointer transition-all disabled:opacity-50 disabled:cursor-not-allowed disabled:active:translate-y-0 ${shadow} ${VARIANT_CLS[variant]} ${SIZE_CLS[size]} ${className}`}
       {...rest}
     />
   );

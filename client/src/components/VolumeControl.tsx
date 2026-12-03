@@ -17,7 +17,7 @@ export function VolumeControl({ service = audioStub, compact = false }: { servic
           service.setMuted(!audio.muted);
         }}
         aria-label={audio.muted ? 'Unmute audio' : 'Mute audio'}
-        className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-xl border-[3px] border-ink bg-parchment shadow-cartoon active:translate-y-[2px] cursor-pointer"
+        className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-xl border-[3px] border-ink bg-parchment shadow-cartoon transition-all hover:bg-sun-gold/40 active:translate-y-[2px] active:shadow-cartoon-pressed cursor-pointer"
       >
         {audio.muted ? <VolumeX className="w-5 h-5 text-slap-red" /> : <Volume2 className="w-5 h-5" />}
       </button>

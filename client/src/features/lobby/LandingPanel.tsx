@@ -100,8 +100,8 @@ export function LandingPanel() {
                 key={a.id}
                 type="button"
                 onClick={() => setAvatarId(a.id)}
-                className={`min-h-[68px] flex flex-col items-center justify-center gap-1 p-1.5 rounded-xl border-[3px] cursor-pointer transition-transform ${
-                  active ? 'border-ink bg-sun-gold shadow-cartoon -translate-y-0.5' : 'border-ink/25 bg-sand-cream hover:border-ink'
+                className={`min-h-[68px] flex flex-col items-center justify-center gap-1 p-1.5 rounded-xl border-[3px] cursor-pointer transition-all active:translate-y-[2px] ${
+                  active ? 'border-ink bg-sun-gold shadow-cartoon -translate-y-0.5' : 'border-ink/25 bg-sand-cream hover:border-ink hover:bg-sun-gold/40'
                 }`}
               >
                 <AvatarPreview avatarId={a.id} size={40} />
