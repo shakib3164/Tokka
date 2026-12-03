@@ -48,7 +48,7 @@ Only the current Lock Holder may modify `shared/` contract files. Once `FND-02` 
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | `ENG-02` | Socket.IO Server, Reconnect & Redaction | `ENG-01` | `PD-04`, `PD-10` | `[x]` | Antigravity (2026-12-02) | [ENG-02](file:///d:/docoumant/Sublime%20code/Tokka/docs/plan/engine/ENG-02-socket-server-and-redaction.md) |
 | `ENG-03` | Server-Side AI Bot Controller | `ENG-01`, `ENG-02` | `PD-02` | `[ ]` | — | [ENG-03](file:///d:/docoumant/Sublime%20code/Tokka/docs/plan/engine/ENG-03-ai-bots.md) |
-| `GFX-02` | Open-Hand Slap, Victim Flinch & POVs | `GFX-01` | `PD-01`, `PD-08` | `[~]` | Antigravity (2026-12-03) | [GFX-02](file:///d:/docoumant/Sublime%20code/Tokka/docs/plan/gameplay-2d/GFX-02-slap-and-pov-animations.md) |
+| `GFX-02` | Open-Hand Slap, Victim Flinch & POVs | `GFX-01` | `PD-01`, `PD-08` | `[x]` | Antigravity (2026-12-03) | [GFX-02](file:///d:/docoumant/Sublime%20code/Tokka/docs/plan/gameplay-2d/GFX-02-slap-and-pov-animations.md) |
 | `AUD-01` | Howler.js SFX Engine & Audio Clips | `FND-03` | `PD-09` | `[x]` | Antigravity (2026-12-02) | [AUD-01](file:///d:/docoumant/Sublime%20code/Tokka/docs/plan/gameplay-2d/AUD-01-howler-sfx.md) |
 
 ### Wave 5 — Lobby & Active Gameplay UI
@@ -81,6 +81,7 @@ Only the current Lock Holder may modify `shared/` contract files. Once `FND-02` 
 | `2026-12-02` | `GFX-01` | Antigravity | Built 1080p HTML5 Canvas 2D warm village courtyard soil stage, offscreen cached background + wooden stool, 8 modular cartoon character rigs, `layoutMath`, and `StageController`/`CanvasStage`. | `npm run check` (`typecheck`, `lint`, 16/16 `vitest`, `check:docs`) and `npm run build` pass. |
 | `2026-12-02` | `AUD-01` | Antigravity | Implemented Howler.js `audioEngine` with `localStorage` persistence & unlock, generated 8 default `.wav` clips in `client/public/sfx/`, and added mocked unit tests. | `npm run check` (`typecheck`, `lint`, 16/16 `vitest`, `check:docs`) and `npm run build` pass. |
 | `2026-12-02` | `ENG-02` | Antigravity | Built Express + Socket.IO server, `RoomStore`, `timerManager` (`10s` reconnect grace + phase timers), Zod boundary validation, Victim-safe `broadcaster`, and 2 live Socket.IO integration tests. | `typecheck`, `lint`, `check:docs`, `build`, and 18/18 `vitest` (integration tests run with local socket bind) pass. |
+| `2026-12-03` | `GFX-02` | Antigravity | Implemented open-hand cartoon slap timeline, Victim flinch + dizzy stars + screen shake, capped soil dust particles, blindfolded Victim POV, bluff emote bubbles, and `slapAnimator` tests. | `typecheck`, `lint`, `check:docs`, `build`, and 19/19 `vitest` pass. |
 
 ---
 

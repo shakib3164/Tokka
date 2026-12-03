@@ -5,13 +5,16 @@ import { StageController } from './StageController';
 
 export interface CanvasStageProps {
   onSelectAttacker?: (playerId: string) => void;
+  onStageImpact?: () => void;
   interactive?: boolean;
 }
 
-export function CanvasStage({ onSelectAttacker, interactive = false }: CanvasStageProps) {
+export function CanvasStage({ onSelectAttacker, onStageImpact, interactive = false }: CanvasStageProps) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const controllerRef = useRef<StageController | null>(null);
+  const impactCbRef = useRef(onStageImpact);
+  impactCbRef.current = onStageImpact;
   const [pointerActive, setPointerActive] = useState(false);
 
   useEffect(() => {
@@ -19,7 +22,7 @@ export function CanvasStage({ onSelectAttacker, interactive = false }: CanvasSta
     const wrap = wrapRef.current;
     if (!canvas || !wrap) return;
 
-    const controller = new StageController(canvas);
+    const controller = new StageController(canvas, () => impactCbRef.current?.());
     controllerRef.current = controller;
     controller.start();
 
