@@ -33,12 +33,12 @@ Bring **Tokka** to life with the exaggerated open-hand cartoon slap animation, d
 4. `emoteBubbles.ts`: Draws comic speech/thought bubbles above Attackers (`whistle` musical notes, `sweat` droplets, `point` hand, `smirk` grin) decaying after `1.6s`.
 
 ## Tasks
-- [ ] Implement `particles.ts` (capped soil dust, comic starburst, dizzy stars).
-- [ ] Implement `slapAnimator.ts` (pure keyframe timeline for sprint, open-hand wind-up, impact, victim flinch, and retreat) + `slapAnimator.test.ts`.
-- [ ] Implement `victimPovRenderer.ts` (blindfolded Victim close-up POV, flinch trigger, `300ms` turnaround reveal).
-- [ ] Implement `emoteBubbles.ts` rendering the 4 bluff emotes above Attackers.
-- [ ] Integrate into `StageController.ts` & `CanvasStage.tsx` (exposing `onSelectAttacker?: (playerId: string) => void` for `GUESS_PHASE` and `onStageImpact?: () => void` / audio hook triggers).
-- [ ] Run `npm run check` and verify 60fps performance discipline (no per-frame Zustand writes).
+- [x] Implement `particles.ts` (capped soil dust, comic starburst, dizzy stars).
+- [x] Implement `slapAnimator.ts` (pure keyframe timeline for sprint, open-hand wind-up, impact, victim flinch, and retreat) + `slapAnimator.test.ts`.
+- [x] Implement `victimPovRenderer.ts` (blindfolded Victim close-up POV, flinch trigger, `300ms` turnaround reveal).
+- [x] Implement `emoteBubbles.ts` rendering the 4 bluff emotes above Attackers.
+- [x] Integrate into `StageController.ts` & `CanvasStage.tsx` (exposing `onSelectAttacker?: (playerId: string) => void` for `GUESS_PHASE` and `onStageImpact?: () => void` / audio hook triggers).
+- [x] Run `npm run check` and verify 60fps performance discipline (no per-frame Zustand writes).
 
 ## Acceptance Checks
 - **Automated:** `npm run check` passes; `slapAnimator.test.ts` validates timeline bounds and flinch peak values.
