@@ -26,4 +26,4 @@ Populated during `REL-01` multi-tab QA and production build verification.
 
 | Date | Environment | FPS (Desktop / Mobile) | Client Gzip Bundle | WebSocket Payload Check | Notes |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| — | — | — | — | — | Pending `REL-01` QA execution |
+| `2026-12-03` | Windows Node 26 / Vite 7 prod build | Pending human browser QA | `135.50 KB` JS + `5.11 KB` CSS (`< 250 KB` budget) | Automated Socket.IO Victim redaction integration test passed (0 leaks pre-reveal); DevTools live inspection pending human QA | `NODE_ENV=production` single-server served `/` (`200 OK`) and `/health` (`{"ok":true}`). |

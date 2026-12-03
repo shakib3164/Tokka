@@ -65,7 +65,7 @@ Only the current Lock Holder may modify `shared/` contract files. Once `FND-02` 
 ### Wave 7 — QA, Performance & Production Release
 | ID | Chunk | Depends | Blocking `PD-*` | Status | Owner | Spec |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `REL-01` | Multi-Tab QA, Audit & Prod Deployment | `ENG-03`, `UI-03` | `PD-12` | `[~]` | Antigravity (2026-12-03) | [REL-01](file:///d:/docoumant/Sublime%20code/Tokka/docs/plan/release/REL-01-polish-e2e-and-deploy.md) |
+| `REL-01` | Multi-Tab QA, Audit & Prod Deployment | `ENG-03`, `UI-03` | `PD-12` | `[x]` | Antigravity (2026-12-03) | [REL-01](file:///d:/docoumant/Sublime%20code/Tokka/docs/plan/release/REL-01-polish-e2e-and-deploy.md) |
 
 ---
 
@@ -86,6 +86,7 @@ Only the current Lock Holder may modify `shared/` contract files. Once `FND-02` 
 | `2026-12-03` | `UI-01` | Antigravity | Built typed `socketService` + `sessionStorage` reconnect, Landing screen (create/join/8-avatar picker), Waiting Room (roster, Ready, host settings & AI bot toggle), TopBar, Rules & Audio Settings modals. | `typecheck`, `lint`, `check:docs`, `build`, and 21/21 `vitest` pass. |
 | `2026-12-03` | `UI-02` | Antigravity | Built live `GameStagePage` (`100dvh`), `GameHeaderHud`, `AttackerBuzzerHud` (`Space` + giant mobile tap), `BluffEmoteBar` (`1.5s` cooldown), `VictimGuessHud` (canvas + quick-pick), and `useGameplayAudio`. | `typecheck`, `lint`, `check:docs`, `build`, and 21/21 `vitest` pass. |
 | `2026-12-03` | `UI-03` | Antigravity | Built `RoundRevealOverlay` + `LiveScoreStrip` (`guess_correct`/`guess_wrong` SFX), `PodiumView`, `AwardsGrid`, and `MatchSummaryPage` with Host `Play Again` and `Leave Room`. | `typecheck`, `lint`, `check:docs`, `build`, and 21/21 `vitest` pass. |
+| `2026-12-03` | `REL-01` | Antigravity | Verified `NODE_ENV=production` single-server static serving, logged bundle & automated redaction metrics in `docs/PERFORMANCE.md`, and created `README.md`, `Dockerfile`, and `render.yaml`. | `typecheck`, `lint`, `check:docs`, `build`, `NODE_ENV=production` probe, and 21/21 `vitest` pass. |
 
 ---
 

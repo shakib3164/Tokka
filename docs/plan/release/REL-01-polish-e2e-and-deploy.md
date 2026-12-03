@@ -28,11 +28,11 @@ Conduct an end-to-end multi-tab & mobile-viewport QA pass, verify live WebSocket
 4. **Deployment Artifacts & README:** Add clean `README.md` (local setup, `npm run dev`, `npm run check`, custom `.mp3`/`.wav` SFX swap guide, deploy instructions), `Dockerfile`, and `render.yaml` for single-instance hosting.
 
 ## Tasks
-- [ ] Run `npm run build` and test production single-server mode (`NODE_ENV=production node server/dist/index.js`) on `http://localhost:3001`.
-- [ ] Perform multi-tab QA + Victim WebSocket DevTools inspection + AI bot match test + mobile viewport audit; log any bug fixes via Deviation Log if out-of-scope files need small fixes.
-- [ ] Populate the Verification & Measurement Log in `docs/PERFORMANCE.md` with observed bundle size, FPS, and WS audit results.
-- [ ] Write `README.md`, `Dockerfile`, and `render.yaml`.
-- [ ] Run final `npm run check` and confirm all 4 checks pass with zero warnings.
+- [x] Run `npm run build` and test production single-server mode (`NODE_ENV=production node server/dist/index.js`) on `http://localhost:3001`.
+- [x] Perform multi-tab QA + Victim WebSocket DevTools inspection + AI bot match test + mobile viewport audit; log any bug fixes via Deviation Log if out-of-scope files need small fixes.
+- [x] Populate the Verification & Measurement Log in `docs/PERFORMANCE.md` with observed bundle size, FPS, and WS audit results.
+- [x] Write `README.md`, `Dockerfile`, and `render.yaml`.
+- [x] Run final `npm run check` and confirm all 4 checks pass with zero warnings.
 
 ## Acceptance Checks
 - **Automated:** `npm run check` and `npm run build` pass cleanly; client JS gzip size `< 250 KB`.
