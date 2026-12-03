@@ -54,7 +54,7 @@ Only the current Lock Holder may modify `shared/` contract files. Once `FND-02` 
 ### Wave 5 — Lobby & Active Gameplay UI
 | ID | Chunk | Depends | Blocking `PD-*` | Status | Owner | Spec |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `UI-01` | Socket Service, Lobby & Waiting Room | `ENG-02`, `FND-03`, `AUD-01` | `PD-02`, `PD-04`, `PD-11` | `[ ]` | — | [UI-01](file:///d:/docoumant/Sublime%20code/Tokka/docs/plan/ui/UI-01-lobby-and-waiting-room.md) |
+| `UI-01` | Socket Service, Lobby & Waiting Room | `ENG-02`, `FND-03`, `AUD-01` | `PD-02`, `PD-04`, `PD-11` | `[~]` | Antigravity (2026-12-03) | [UI-01](file:///d:/docoumant/Sublime%20code/Tokka/docs/plan/ui/UI-01-lobby-and-waiting-room.md) |
 | `UI-02` | In-Game HUD, Buzzer & Guess Controls | `GFX-02`, `AUD-01`, `UI-01` | `PD-05`, `PD-07`, `PD-08`, `PD-11` | `[ ]` | — | [UI-02](file:///d:/docoumant/Sublime%20code/Tokka/docs/plan/ui/UI-02-in-game-hud-and-buzzer.md) |
 
 ### Wave 6 — Reveal, Scoreboard & Match End
