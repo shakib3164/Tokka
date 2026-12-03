@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
 import { MAX_DPR } from './constants';
-import { toLogicalPoint } from './layoutMath';
 import { StageController } from './StageController';
 
 export interface CanvasStageProps {
@@ -44,14 +43,14 @@ export function CanvasStage({ onSelectAttacker, onStageImpact, interactive = fal
 
   const readLogical = (clientX: number, clientY: number) => {
     const canvas = canvasRef.current;
-    if (!canvas) return null;
-    return toLogicalPoint(clientX, clientY, canvas.getBoundingClientRect());
+    if (!canvas || !controllerRef.current) return null;
+    return controllerRef.current.clientToStage(clientX, clientY, canvas.getBoundingClientRect());
   };
 
   return (
     <div
       ref={wrapRef}
-      className="w-full aspect-video max-h-[62dvh] rounded-2xl border-[3px] border-ink shadow-cartoon-lg overflow-hidden bg-soil-warm"
+      className="w-full h-full min-h-[280px] sm:h-auto sm:aspect-video sm:max-h-[68dvh] rounded-2xl border-[3px] border-ink shadow-cartoon-lg overflow-hidden bg-soil-warm"
     >
       <canvas
         ref={canvasRef}

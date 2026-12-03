@@ -76,18 +76,49 @@ export class StageController {
     return findHoveredAttacker(point, this.hitboxes);
   }
 
+  clientToStage(clientX: number, clientY: number, rect: { left: number; top: number; width: number; height: number }): Point {
+    const { scale, tx, ty } = this.getSceneTransform();
+    if (rect.width <= 0 || rect.height <= 0) return { x: 0, y: 0 };
+    const cx = ((clientX - rect.left) / rect.width) * this.canvas.width;
+    const cy = ((clientY - rect.top) / rect.height) * this.canvas.height;
+    return { x: (cx - tx) / scale, y: (cy - ty) / scale };
+  }
+
+  private getSceneTransform(): { scale: number; tx: number; ty: number } {
+    const cw = this.canvas.width;
+    const ch = this.canvas.height;
+    const players = useGameStore.getState().roomState?.players ?? [];
+    const attackerCount = Math.max(2, players.length - 1);
+    const neededWidth = attackerCount <= 4 ? 1480 : 1760;
+    const scale = Math.min(cw / neededWidth, ch / STAGE_HEIGHT);
+    return {
+      scale,
+      tx: (cw - STAGE_WIDTH * scale) / 2,
+      ty: (ch - STAGE_HEIGHT * scale) / 2,
+    };
+  }
+
+  private drawCoverBackground(): void {
+    const { ctx, canvas } = this;
+    const bgScale = Math.max(canvas.width / STAGE_WIDTH, canvas.height / STAGE_HEIGHT);
+    const bx = (canvas.width - STAGE_WIDTH * bgScale) / 2;
+    const by = (canvas.height - STAGE_HEIGHT * bgScale) / 2;
+    ctx.setTransform(bgScale, 0, 0, bgScale, bx, by);
+    ctx.drawImage(this.bgCanvas, 0, 0);
+  }
+
   private render(nowMs: number): void {
     const dtSec = this.lastTickAt > 0 ? Math.min(0.05, (nowMs - this.lastTickAt) / 1000) : 0.016;
     this.lastTickAt = nowMs;
     const timeSec = nowMs / 1000;
 
     const { roomState, localPlayerId } = useGameStore.getState();
-    const { ctx, canvas } = this;
+    const { ctx } = this;
+    const { scale, tx, ty } = this.getSceneTransform();
     ctx.save();
-    ctx.setTransform(canvas.width / STAGE_WIDTH, 0, 0, canvas.height / STAGE_HEIGHT, 0, 0);
 
     if (!roomState || !roomState.round) {
-      ctx.drawImage(this.bgCanvas, 0, 0);
+      this.drawCoverBackground();
       ctx.restore();
       return;
     }
@@ -122,11 +153,11 @@ export class StageController {
       }
     }
 
-    if (slapFrame && slapFrame.shakePx > 0.2) {
-      ctx.translate((Math.random() - 0.5) * slapFrame.shakePx * 2, (Math.random() - 0.5) * slapFrame.shakePx * 2);
-    }
+    const shakeX = slapFrame && slapFrame.shakePx > 0.2 ? (Math.random() - 0.5) * slapFrame.shakePx * 2 : 0;
+    const shakeY = slapFrame && slapFrame.shakePx > 0.2 ? (Math.random() - 0.5) * slapFrame.shakePx * 2 : 0;
 
-    ctx.drawImage(this.bgCanvas, 0, 0);
+    this.drawCoverBackground();
+    ctx.setTransform(scale, 0, 0, scale, tx + shakeX * scale, ty + shakeY * scale);
 
     const blindfolded = phase === 'ROLE_ASSIGN' || phase === 'BUZZER_COUNTDOWN' || phase === 'BUZZER_DRAW' || phase === 'SLAP_ANIMATION';
     if (viewerIsVictim && blindfolded && victim) {

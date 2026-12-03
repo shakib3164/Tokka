@@ -31,7 +31,7 @@ export function GameHeaderHud() {
   const totalLabel = room.settings.roundLimit === null ? '∞' : room.settings.roundLimit;
 
   return (
-    <header className="w-full max-w-5xl min-h-[48px] flex flex-wrap items-center justify-between gap-2 px-3 py-1.5 rounded-2xl bg-sand-cream border-[3px] border-ink shadow-cartoon">
+    <header className="w-full max-w-5xl min-h-[44px] flex flex-wrap items-center justify-between gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-2xl bg-sand-cream border-[3px] border-ink shadow-cartoon">
       <div className="flex items-center gap-2">
         <span className="font-display font-bold text-lg">{t.brandTitle}</span>
         <span className="font-mono text-xs font-bold px-2 py-0.5 rounded-lg bg-parchment border-2 border-ink">
