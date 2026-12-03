@@ -65,7 +65,7 @@ Only the current Lock Holder may modify `shared/` contract files. Once `FND-02` 
 ### Wave 7 — QA, Performance & Production Release
 | ID | Chunk | Depends | Blocking `PD-*` | Status | Owner | Spec |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `REL-01` | Multi-Tab QA, Audit & Prod Deployment | `ENG-03`, `UI-03` | `PD-12` | `[ ]` | — | [REL-01](file:///d:/docoumant/Sublime%20code/Tokka/docs/plan/release/REL-01-polish-e2e-and-deploy.md) |
+| `REL-01` | Multi-Tab QA, Audit & Prod Deployment | `ENG-03`, `UI-03` | `PD-12` | `[~]` | Antigravity (2026-12-03) | [REL-01](file:///d:/docoumant/Sublime%20code/Tokka/docs/plan/release/REL-01-polish-e2e-and-deploy.md) |
 
 ---
 
