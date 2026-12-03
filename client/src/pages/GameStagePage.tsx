@@ -3,6 +3,7 @@ import { BluffEmoteBar } from '../features/gameplay/BluffEmoteBar';
 import { GameHeaderHud } from '../features/gameplay/GameHeaderHud';
 import { VictimGuessHud } from '../features/gameplay/VictimGuessHud';
 import { useGameplayAudio } from '../features/gameplay/useGameplayAudio';
+import { RoundRevealOverlay } from '../features/results/RoundRevealOverlay';
 import { CanvasStage } from '../game/CanvasStage';
 import { socketService } from '../services/socket';
 import { useGameStore } from '../stores/gameStore';
@@ -29,10 +30,13 @@ export function GameStagePage() {
           }}
           onStageImpact={onStageImpact}
         />
+        {room.phase === 'REVEAL_AND_SWAP' && <RoundRevealOverlay />}
       </div>
 
       <section className="w-full max-w-5xl px-3 py-2 rounded-2xl bg-sand-cream/95 border-[3px] border-ink shadow-cartoon">
-        {isVictim ? (
+        {room.phase === 'REVEAL_AND_SWAP' ? (
+          <p className="text-center font-display font-bold text-sm py-2">Next round starting soon...</p>
+        ) : isVictim ? (
           <VictimGuessHud />
         ) : room.phase === 'GUESS_PHASE' ? (
           <BluffEmoteBar />

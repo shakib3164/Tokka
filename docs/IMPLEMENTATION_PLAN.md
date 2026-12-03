@@ -60,7 +60,7 @@ Only the current Lock Holder may modify `shared/` contract files. Once `FND-02` 
 ### Wave 6 — Reveal, Scoreboard & Match End
 | ID | Chunk | Depends | Blocking `PD-*` | Status | Owner | Spec |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `UI-03` | Round Reveal, Role Swap & Match Summary | `UI-02` | `PD-06` | `[~]` | Antigravity (2026-12-03) | [UI-03](file:///d:/docoumant/Sublime%20code/Tokka/docs/plan/ui/UI-03-reveal-and-match-summary.md) |
+| `UI-03` | Round Reveal, Role Swap & Match Summary | `UI-02` | `PD-06` | `[x]` | Antigravity (2026-12-03) | [UI-03](file:///d:/docoumant/Sublime%20code/Tokka/docs/plan/ui/UI-03-reveal-and-match-summary.md) |
 
 ### Wave 7 — QA, Performance & Production Release
 | ID | Chunk | Depends | Blocking `PD-*` | Status | Owner | Spec |
@@ -85,6 +85,7 @@ Only the current Lock Holder may modify `shared/` contract files. Once `FND-02` 
 | `2026-12-03` | `ENG-03` | Antigravity | Implemented server-side `BotController`, friendly bot name/avatar generator, `socketServer` lifecycle hook, and Vitest fake-timer tests for lobby sync, buzzer jitter, false starts, guessing, and emotes. | `typecheck`, `lint`, `check:docs`, `build`, and 21/21 `vitest` pass. |
 | `2026-12-03` | `UI-01` | Antigravity | Built typed `socketService` + `sessionStorage` reconnect, Landing screen (create/join/8-avatar picker), Waiting Room (roster, Ready, host settings & AI bot toggle), TopBar, Rules & Audio Settings modals. | `typecheck`, `lint`, `check:docs`, `build`, and 21/21 `vitest` pass. |
 | `2026-12-03` | `UI-02` | Antigravity | Built live `GameStagePage` (`100dvh`), `GameHeaderHud`, `AttackerBuzzerHud` (`Space` + giant mobile tap), `BluffEmoteBar` (`1.5s` cooldown), `VictimGuessHud` (canvas + quick-pick), and `useGameplayAudio`. | `typecheck`, `lint`, `check:docs`, `build`, and 21/21 `vitest` pass. |
+| `2026-12-03` | `UI-03` | Antigravity | Built `RoundRevealOverlay` + `LiveScoreStrip` (`guess_correct`/`guess_wrong` SFX), `PodiumView`, `AwardsGrid`, and `MatchSummaryPage` with Host `Play Again` and `Leave Room`. | `typecheck`, `lint`, `check:docs`, `build`, and 21/21 `vitest` pass. |
 
 ---
 

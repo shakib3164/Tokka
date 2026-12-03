@@ -31,11 +31,11 @@ Implement the post-guess `REVEAL_AND_SWAP` overlay (culprit callout, role-swap c
    - Host sees `Play Again` (`room:play_again`) + `Leave Room`; guests see `"Waiting for Host..."` + `Leave Room`.
 
 ## Tasks
-- [ ] Implement `RoundRevealOverlay.tsx` and `LiveScoreStrip.tsx` with reveal SFX trigger.
-- [ ] Mount `RoundRevealOverlay` cleanly inside `GameStagePage.tsx` during `REVEAL_AND_SWAP`.
-- [ ] Implement `PodiumView.tsx` and `AwardsGrid.tsx` in `client/src/features/results/`.
-- [ ] Implement `MatchSummaryPage.tsx` (already routed in `App.tsx` for `MATCH_END`) with Host `Play Again` and `Leave Room`.
-- [ ] Run `npm run check` and confirm zero layering or line-limit violations.
+- [x] Implement `RoundRevealOverlay.tsx` and `LiveScoreStrip.tsx` with reveal SFX trigger.
+- [x] Mount `RoundRevealOverlay` cleanly inside `GameStagePage.tsx` during `REVEAL_AND_SWAP`.
+- [x] Implement `PodiumView.tsx` and `AwardsGrid.tsx` in `client/src/features/results/`.
+- [x] Implement `MatchSummaryPage.tsx` (already routed in `App.tsx` for `MATCH_END`) with Host `Play Again` and `Leave Room`.
+- [x] Run `npm run check` and confirm zero layering or line-limit violations.
 
 ## Acceptance Checks
 - **Automated:** `npm run check` passes.
