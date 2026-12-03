@@ -63,7 +63,6 @@ export interface TranslationDict {
   falseStartLocked: string;
   slapNowBtn: string;
   waitPrefix: string;
-  steadyBtn: string;
   actInnocent: string;
   blindfolded: string;
   listenClosely: string;
@@ -77,6 +76,10 @@ export interface TranslationDict {
   ranOutOfTime: string;
   roleSwapText: string;
   staysOnStoolText: string;
+  slapperLabel: string;
+  guessedLabel: string;
+  noGuessLabel: string;
+  nextVictimLabel: string;
   matchComplete: string;
   courtyardChampions: string;
   fastestHand: string;
@@ -95,7 +98,7 @@ const en: TranslationDict = {
   brandTitle: 'TOKKA',
   brandSubtitle: 'Village Courtyard Party',
   tagline: "Slap fast. Look innocent. Don't get caught!",
-  rulesBtn: 'Rules',
+  rulesBtn: 'How to Play',
   settingsLabel: 'Audio Settings',
   nickname: 'Nickname',
   nicknamePlaceholder: 'Your courtyard name...',
@@ -153,7 +156,6 @@ const en: TranslationDict = {
   falseStartLocked: 'FALSE START! Locked out this round',
   slapNowBtn: 'SLAP NOW! [SPACE]',
   waitPrefix: 'WAIT...',
-  steadyBtn: 'STEADY...',
   actInnocent: 'Act Innocent (Bluff Emotes)',
   blindfolded: 'BLINDFOLDED',
   listenClosely: 'Listen closely... someone is sneaking up!',
@@ -167,6 +169,10 @@ const en: TranslationDict = {
   ranOutOfTime: 'ran out of time!',
   roleSwapText: 'ROLE SWAP!',
   staysOnStoolText: 'stays on the stool!',
+  slapperLabel: 'Slapper',
+  guessedLabel: 'Victim Guessed',
+  noGuessLabel: 'No guess',
+  nextVictimLabel: 'Next Victim',
   matchComplete: 'MATCH COMPLETE',
   courtyardChampions: 'Courtyard Champions',
   fastestHand: 'Fastest Hand',
@@ -188,7 +194,7 @@ const bn: TranslationDict = {
   brandTitle: 'টোক্কা',
   brandSubtitle: 'উঠোনের মজার খেলা',
   tagline: 'ঝটপট টোক্কা মারো। ভালোমানুষ সাজো। ধরা পড়ো না!',
-  rulesBtn: 'নিয়ম',
+  rulesBtn: 'কিভাবে খেলবেন',
   settingsLabel: 'সাউন্ড সেটিংস',
   nickname: 'ডাকনাম',
   nicknamePlaceholder: 'আপনার নাম লিখুন...',
@@ -246,7 +252,6 @@ const bn: TranslationDict = {
   falseStartLocked: 'ভুল শুরু! এই রাউন্ডে লক হয়ে গেছেন',
   slapNowBtn: 'টোক্কা মারো! [SPACE]',
   waitPrefix: 'অপেক্ষা...',
-  steadyBtn: 'প্রস্তুত...',
   actInnocent: 'নির্দোষ সাজুন (ব্লাফ ইমোট)',
   blindfolded: 'চোখ বাঁধা',
   listenClosely: 'মন দিয়ে শুনুন... কেউ একজন চুপিচুপি আসছে!',
@@ -260,6 +265,10 @@ const bn: TranslationDict = {
   ranOutOfTime: 'সময়মতো অনুমান করতে পারেনি!',
   roleSwapText: 'ভূমিকা বদল!',
   staysOnStoolText: 'পিঁড়িতেই থেকে গেল!',
+  slapperLabel: 'টোক্কাদাতা',
+  guessedLabel: 'ভুক্তভোগীর অনুমান',
+  noGuessLabel: 'অনুমান করেনি',
+  nextVictimLabel: 'পরবর্তী ভুক্তভোগী',
   matchComplete: 'ম্যাচ সমাপ্ত',
   courtyardChampions: 'উঠোনের চ্যাম্পিয়নরা',
   fastestHand: 'দ্রুততম হাত',

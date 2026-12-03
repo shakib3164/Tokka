@@ -1,6 +1,7 @@
 import { AttackerBuzzerHud } from '../features/gameplay/AttackerBuzzerHud';
 import { BluffEmoteBar } from '../features/gameplay/BluffEmoteBar';
 import { GameHeaderHud } from '../features/gameplay/GameHeaderHud';
+import { TutorialOverlay } from '../features/gameplay/TutorialOverlay';
 import { VictimGuessHud } from '../features/gameplay/VictimGuessHud';
 import { useGameplayAudio } from '../features/gameplay/useGameplayAudio';
 import { RoundRevealOverlay } from '../features/results/RoundRevealOverlay';
@@ -46,6 +47,7 @@ export function GameStagePage() {
           <AttackerBuzzerHud />
         )}
       </section>
+      <TutorialOverlay />
     </main>
   );
 }

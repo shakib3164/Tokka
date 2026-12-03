@@ -46,9 +46,9 @@ export function WaitingRoomPanel({ room, localPlayerId }: { room: ProjectedRoomS
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-start">
         <Card className="flex flex-col gap-3">
           <h3 className="font-display text-lg font-bold">{t.playersTitle}</h3>
-          <div className="space-y-2 max-h-[340px] overflow-y-auto pr-1">
+          <div className="space-y-2 h-[218px] overflow-y-auto pr-1">
             {room.players.map((p) => (
-              <div key={p.id} className="flex items-center justify-between gap-2 p-2 rounded-xl bg-parchment border-2 border-ink">
+              <div key={p.id} className="min-h-[58px] flex items-center justify-between gap-2 p-2 rounded-xl bg-parchment border-2 border-ink">
                 <div className="flex items-center gap-2 min-w-0">
                   <AvatarPreview avatarId={p.avatarId} size={38} />
                   <span className="font-bold truncate">{p.name}{p.id === localPlayerId ? ` ${t.youTag}` : ''}</span>

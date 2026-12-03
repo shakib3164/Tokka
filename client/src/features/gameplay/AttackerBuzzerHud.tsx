@@ -21,11 +21,9 @@ export function AttackerBuzzerHud() {
     setCountdownStep(3);
     const t1 = setTimeout(() => setCountdownStep(2), 1000);
     const t2 = setTimeout(() => setCountdownStep(1), 2000);
-    const t3 = setTimeout(() => setCountdownStep(0), 3000);
     return () => {
       clearTimeout(t1);
       clearTimeout(t2);
-      clearTimeout(t3);
     };
   }, [phase, round?.roundNumber]);
 
@@ -76,13 +74,14 @@ export function AttackerBuzzerHud() {
   const isGo = phase === 'BUZZER_DRAW';
   return (
     <Button
+      data-tutorial="buzzer-btn"
       variant={isGo ? 'danger' : 'primary'}
       size="xl"
       className={`w-full max-w-md mx-auto ${isGo ? 'animate-pulse' : ''}`}
       onClick={() => socketService.buzz()}
     >
       <Hand className="w-7 h-7" />
-      {isGo ? t.slapNowBtn : countdownStep > 0 ? `${t.waitPrefix} ${countdownStep}` : t.steadyBtn}
+      {isGo ? t.slapNowBtn : `${t.waitPrefix} ${countdownStep}`}
     </Button>
   );
 }

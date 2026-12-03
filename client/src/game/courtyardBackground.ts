@@ -1,4 +1,4 @@
-import { INK_COLOR, INK_WIDTH, STAGE_HEIGHT, STAGE_WIDTH, STOOL_POS } from './constants';
+import { INK_COLOR, INK_WIDTH, STAGE_HEIGHT, STAGE_WIDTH } from './constants';
 
 const PEBBLES: Array<[number, number, number, number]> = [
   [210, 650, 14, 7], [380, 740, 11, 6], [520, 920, 16, 8], [760, 620, 10, 5],
@@ -106,6 +106,5 @@ export function buildCourtyardBackground(): HTMLCanvasElement {
     ctx.fill();
   }
 
-  drawWoodenStool(ctx, STOOL_POS.x, STOOL_POS.y);
   return canvas;
 }

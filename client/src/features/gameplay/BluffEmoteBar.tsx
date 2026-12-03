@@ -27,7 +27,7 @@ export function BluffEmoteBar() {
   return (
     <div className="flex flex-col items-center gap-1.5">
       <span className="text-xs font-bold uppercase text-soil-dark">{t.actInnocent}</span>
-      <div className="flex flex-wrap justify-center gap-2">
+      <div data-tutorial="emote-bar" className="flex flex-wrap justify-center gap-2">
         {BLUFF_EMOTES.map((emote) => (
           <Button
             key={emote}

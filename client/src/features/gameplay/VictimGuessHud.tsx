@@ -13,7 +13,7 @@ export function VictimGuessHud() {
   const { phase, round, players } = room;
   if (phase !== 'GUESS_PHASE') {
     return (
-      <div className="flex flex-col items-center gap-1 py-2 text-center">
+      <div data-tutorial="victim-wait" className="flex flex-col items-center gap-1 py-2 text-center">
         <Badge tone="red">{t.blindfolded}</Badge>
         <p className="font-display font-bold text-base">{t.listenClosely}</p>
       </div>
@@ -24,7 +24,7 @@ export function VictimGuessHud() {
   return (
     <div className="flex flex-col items-center gap-2">
       <span className="font-display font-bold text-sm uppercase text-ink">{t.tapSuspect}</span>
-      <div className="flex flex-wrap justify-center gap-1.5 sm:gap-2 max-h-[24dvh] overflow-y-auto py-0.5">
+      <div data-tutorial="guess-buttons" className="flex flex-wrap justify-center gap-1.5 sm:gap-2 max-h-[24dvh] overflow-y-auto py-0.5">
         {suspects.map((s) => (
           <Button key={s.id} variant="primary" size="sm" onClick={() => socketService.guess(s.id)}>
             <AvatarPreview avatarId={s.avatarId} size={26} />

@@ -1,14 +1,14 @@
 import { AVATAR_IDS, type AvatarId } from '@tokka/shared';
 
 const BOT_NAMES = [
-  'Bot Babu',
-  'Bot Mitu',
-  'Bot Pintu',
-  'Bot Rina',
-  'Bot Titu',
-  'Bot Lata',
-  'Bot Kaju',
-  'Bot Nitu',
+  'Bot Rohan',
+  'Bot Shafayat',
+  'Bot Zayed',
+  'Bot Ayon',
+  'Bot Priom',
+  'Bot Jawad',
+  'Bot Sakib',
+  'Bot Aunty',
 ] as const;
 
 export interface BotConfig {

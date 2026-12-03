@@ -155,6 +155,7 @@ export function resolveGuess(state: RoomState, targetPlayerId: string | null, no
       },
     };
   });
+  const revealDurationMs = REVEAL_MS + 1000;
   return {
     state: {
       ...state,
@@ -162,11 +163,11 @@ export function resolveGuess(state: RoomState, targetPlayerId: string | null, no
       players,
       nextVictimId,
       lastActiveAtMs: nowMs,
-      round: { ...round, guessedAttackerId: targetPlayerId, roleSwapped: caught, roundWinnerId: winnerId, phaseStartedAtMs: nowMs, phaseEndsAtMs: nowMs + REVEAL_MS },
+      round: { ...round, guessedAttackerId: targetPlayerId, roleSwapped: caught, roundWinnerId: winnerId, phaseStartedAtMs: nowMs, phaseEndsAtMs: nowMs + revealDurationMs },
     },
     effects: [
       { type: 'broadcast_state' },
-      { type: 'schedule_phase', delayMs: REVEAL_MS, expectedPhase: 'REVEAL_AND_SWAP', roundNumber: round.roundNumber },
+      { type: 'schedule_phase', delayMs: revealDurationMs, expectedPhase: 'REVEAL_AND_SWAP', roundNumber: round.roundNumber },
     ],
   };
 }

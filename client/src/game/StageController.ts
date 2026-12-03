@@ -3,7 +3,7 @@ import { getT } from '../i18n/translations';
 import { useGameStore } from '../stores/gameStore';
 import { drawCharacter } from './characterRig';
 import { HITBOX_RADIUS, STAGE_HEIGHT, STAGE_WIDTH, STOOL_POS } from './constants';
-import { buildCourtyardBackground } from './courtyardBackground';
+import { buildCourtyardBackground, drawWoodenStool } from './courtyardBackground';
 import { EMOTE_LIFETIME_MS, drawEmoteBubble } from './emoteBubbles';
 import { computeLineupPositions, findHoveredAttacker } from './layoutMath';
 import { ParticlePool, drawComicBurst, drawDizzyStars } from './particles';
@@ -84,12 +84,17 @@ export class StageController {
     return { x: (cx - tx) / scale, y: (cy - ty) / scale };
   }
 
+  private isCompactLayout(): boolean {
+    return this.canvas.width < this.canvas.height * 1.1;
+  }
+
   private getSceneTransform(): { scale: number; tx: number; ty: number } {
     const cw = this.canvas.width;
     const ch = this.canvas.height;
     const players = useGameStore.getState().roomState?.players ?? [];
     const attackerCount = Math.max(2, players.length - 1);
-    const neededWidth = attackerCount <= 4 ? 1480 : 1760;
+    const compact = this.isCompactLayout();
+    const neededWidth = compact ? 980 : attackerCount <= 4 ? 1180 : 1340;
     const scale = Math.min(cw / neededWidth, ch / STAGE_HEIGHT);
     return {
       scale,
@@ -135,7 +140,7 @@ export class StageController {
     const slapElapsed = nowMs - this.phaseEnteredAt;
     const victim = players.find((p) => p.id === round.victimId);
     const attackers = players.filter((p) => p.id !== round.victimId);
-    const positions = computeLineupPositions(attackers.length);
+    const positions = computeLineupPositions(attackers.length, this.isCompactLayout());
     const viewerIsVictim = localPlayerId === round.victimId;
 
     let slapFrame: SlapFrameState | null = null;
@@ -171,10 +176,18 @@ export class StageController {
     const nextHitboxes: StageHitbox[] = [];
     const isReadyPhase = phase === 'BUZZER_COUNTDOWN' || phase === 'BUZZER_DRAW';
 
-    attackers.forEach((att, idx) => {
+    const drawItems = attackers.map((att, idx) => {
       const basePos = positions[idx]!;
       const activeSlap = phase === 'SLAP_ANIMATION' && att.id === round.slapperId ? slapFrame : null;
       const drawPos = activeSlap ? activeSlap.attackerPos : basePos;
+      nextHitboxes.push({ playerId: att.id, x: basePos.x, y: basePos.y - 44, radius: HITBOX_RADIUS });
+      return { att, activeSlap, drawPos };
+    });
+
+    // Draw back-to-front so front-row attackers naturally overlap back-row attackers
+    drawItems.sort((a, b) => a.drawPos.y - b.drawPos.y);
+
+    for (const { att, activeSlap, drawPos } of drawItems) {
       const pose: CharacterPose = round.lockedOutAttackerIds.includes(att.id)
         ? 'locked'
         : activeSlap && activeSlap.isSprinting
@@ -204,11 +217,11 @@ export class StageController {
         if (age <= EMOTE_LIFETIME_MS) drawEmoteBubble(ctx, drawPos.x, drawPos.y, emoteEntry.emote, age);
         else this.activeEmotes.delete(att.id);
       }
-
-      nextHitboxes.push({ playerId: att.id, x: basePos.x, y: basePos.y - 44, radius: HITBOX_RADIUS });
-    });
+    }
 
     this.hitboxes = nextHitboxes;
+
+    drawWoodenStool(ctx, STOOL_POS.x, STOOL_POS.y);
 
     if (victim) {
       const flinching = Boolean(slapFrame && slapFrame.victimFlinch > 0.15);

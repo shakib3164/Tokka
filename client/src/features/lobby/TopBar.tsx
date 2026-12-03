@@ -4,7 +4,7 @@ import { LanguageToggle } from '../../components/LanguageToggle';
 import { VolumeControl } from '../../components/VolumeControl';
 import { useT } from '../../i18n/translations';
 import { audioEngine } from '../../services/audio';
-import { HowToPlayModal } from './HowToPlayModal';
+import { HowToPlayModal } from '../../components/HowToPlayModal';
 import { SettingsModal } from './SettingsModal';
 
 export function TopBar() {
